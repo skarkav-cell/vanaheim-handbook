@@ -34,6 +34,9 @@ button,input { font: inherit; }
 .mast { --mast-row:clamp(27px,2.65vw,35px); border-bottom:1px solid #8f7956; background:var(--dust),linear-gradient(110deg,#292720,#312c25 55%,#27241f); color:var(--cream); }
 .mast-inner { max-width:1500px; margin:auto; min-height:var(--mast-row); display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 clamp(14px,4vw,58px); }
 .mast h1 { font:500 clamp(16px,1.5vw,20px)/1.15 var(--display); letter-spacing:-.02em; }
+.music-controls { display:flex; align-items:center; gap:clamp(4px,.6vw,8px); white-space:nowrap; }
+.music-volume { width:clamp(48px,12vw,104px); height:var(--mast-row); margin:0; accent-color:#d6b77f; color-scheme:dark; cursor:pointer; }
+.volume-level { min-width:4ch; color:#e5d1ac; text-align:right; font:500 12px/1 var(--text); font-variant-numeric:tabular-nums; }
 .music-button { display:inline-flex; align-items:center; gap:6px; min-height:var(--mast-row); padding:0 2px; color:#e5d1ac; border:0; background:transparent; font:500 14px/1.2 var(--text); cursor:pointer; }
 .music-button span { text-decoration:underline; text-decoration-color:#8f7956; text-underline-offset:3px; }
 .music-button:hover { color:#fff1d5; }
@@ -44,7 +47,7 @@ button,input { font: inherit; }
 .music-button[data-state="muted"] .silent,
 .music-button:is([data-state="ready"],[data-state="offline"]) .play { display:block; }
 .back-link { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; text-underline-offset:3px; }
-.music-button:focus-visible,.back-link:focus-visible { outline-color:#e9bc6d; }
+.music-button:focus-visible,.music-volume:focus-visible,.back-link:focus-visible { outline-color:#e9bc6d; }
 
 .camp-layout { display:grid; grid-template-columns:clamp(238px,24vw,326px) minmax(0,1fr); gap:clamp(18px,2.3vw,35px); align-items:start; max-width:1500px; margin:auto; padding:clamp(18px,2.4vw,34px) clamp(18px,4vw,58px) 26px; }
 .roster,.atlas { min-width:0; }
@@ -170,6 +173,8 @@ figcaption i { display:block; width:4px; height:4px; background:#9b805b; transfo
   figcaption { font-size:12px; }
 }
 @media (max-width:370px) {
+  .mast-inner { gap:4px; padding-inline:8px; }
+  .music-button { gap:3px; padding-inline:0; }
   .camp-layout { padding-inline:10px; }
   .record-panel { padding-inline:11px; }
 }
@@ -231,7 +236,10 @@ html:not(.enhanced) #person-william-paston:target~figure #marks-person-william-p
 html:not(.enhanced) #person-william-stanley:target~figure #marks-person-william-stanley{display:block}
 html:not(.enhanced) #person-yamada-ichiro:target~figure #marks-person-yamada-ichiro{display:block}</style></head><body>
 <header class="mast"><div class="mast-inner"><h1>Crowe Expedition</h1>
-<button class="music-button" id="camp-music" type="button" aria-pressed="false" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="speaker" d="M2 8h3l4-4v12l-4-4H2z"/><path class="waves" d="M12 7a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/><path class="silent" d="m13 7 5 6m0-6-5 6"/><path class="play" d="m6 4 9 6-9 6z"/></svg><span>As a Squad</span></button>
+<div class="music-controls" id="camp-music-controls" hidden>
+<button class="music-button" id="camp-music" type="button" aria-pressed="false" aria-controls="camp-theme"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="speaker" d="M2 8h3l4-4v12l-4-4H2z"/><path class="waves" d="M12 7a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/><path class="silent" d="m13 7 5 6m0-6-5 6"/><path class="play" d="m6 4 9 6-9 6z"/></svg><span>As a Squad</span></button>
+<input class="music-volume" id="camp-volume" type="range" min="0" max="100" step="1" value="25" aria-label="Music volume" aria-controls="camp-theme" title="Music volume"><span class="volume-level" id="camp-volume-level" aria-hidden="true"></span>
+</div>
 </div></header><audio id="camp-theme" data-src="https://basiscape.com/sound/val3_2-03_a.mp3" preload="none" loop hidden></audio>
 <main class="camp-layout"><aside class="roster" id="people" aria-labelledby="roster-title">
 <div class="roster-head"><span class="ribbon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 36 58" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M9 54c1-13 7-24 12-36l6-12M12 43l-4-9m8 1 8-7m-6-7-4-9"/><path d="M10 42C2 39 3 31 4 27c5 3 8 9 6 15Zm4-7c0-7 6-14 13-15-1 7-6 13-13 15Zm4-10c-6-3-7-10-6-16 5 3 8 9 6 16Zm3-6C20 11 25 5 31 2c0 7-3 13-10 17Zm-9 26c4-8 9-10 16-11-3 7-8 11-16 11Z" fill="currentColor" fill-opacity=".35"/></svg></span><h2 id="roster-title">Camp roster</h2><span id="result-count" role="status">56 people</span></div>
@@ -467,9 +475,27 @@ html:not(.enhanced) #person-yamada-ichiro:target~figure #marks-person-yamada-ich
   follow();
 })();(function mountCampMusic() {
   const button = document.getElementById('camp-music'), audio = document.getElementById('camp-theme');
+  const controls = document.getElementById('camp-music-controls');
+  const volume = document.getElementById('camp-volume'), level = document.getElementById('camp-volume-level');
   const preference = 'crowe-expedition.music-muted';
   let muted = false, attempt = 0, needsGesture = false;
   try { muted = localStorage.getItem(preference) === '1'; } catch {}
+
+  function setVolume() {
+    audio.volume = volume.valueAsNumber / 100;
+    level.textContent = volume.value + '%';
+    volume.setAttribute('aria-valuetext', level.textContent);
+  }
+  // Some mobile browsers reserve media volume for the device buttons.
+  try { setVolume(); } catch {}
+  const adjustable = audio.volume === volume.valueAsNumber / 100;
+  if (adjustable) volume.addEventListener('input', setVolume);
+  else {
+    volume.hidden = true;
+    level.removeAttribute('aria-hidden');
+    level.textContent = 'Device volume';
+    level.title = 'Use your device volume buttons';
+  }
 
   function show(state, hint) {
     button.dataset.state = state;
@@ -526,7 +552,8 @@ html:not(.enhanced) #person-yamada-ichiro:target~figure #marks-person-yamada-ich
   window.addEventListener('storage', event => {
     if (event.key === preference && event.newValue === '1') silence();
   });
-  button.hidden = false;
+  controls.hidden = false;
   if (muted) silence();
-  else play();
+  else if (adjustable) play();
+  else show('ready', 'Play camp music at your device volume');
 })();</script></body></html>
