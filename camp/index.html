@@ -141,6 +141,12 @@ figure { padding:0 clamp(10px,1.5vw,19px) 6px; }
 figcaption { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 10px; padding:6px 0 3px; font:italic 13px/1.25 var(--display); color:#59482f; }
 figcaption i { display:block; width:4px; height:4px; background:#9b805b; transform:rotate(45deg); }
 
+@media (min-width:761px) {
+  .roster { align-self:stretch; display:flex; flex-direction:column; }
+  /* The map sets the column height. The name list fills the space below the search and its status. */
+  .roster nav { order:1; flex:1; min-height:0; max-height:none; contain:size; }
+}
+
 @media (max-width:760px) {
   .camp-layout { grid-template-columns:minmax(0,1fr); gap:13px; padding:12px 12px 17px 14px; }
   .roster { padding:0 12px 6px; }
