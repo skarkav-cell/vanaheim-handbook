@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mass Combat Player Handbook</title>
+<style>
+:where(#player-rules) *{
+  box-sizing:border-box;
+}
+:where(#player-rules) .book-document{
+  scroll-behavior:smooth;
+  scroll-padding-top:12px;
+}
+:where(#player-rules) .book-body{
+  margin:0;
+  background:#e6e4da;
+  color:#202b28;
+  font:16px/1.49 "Segoe UI",sans-serif;
+}
+:where(#player-rules) main{
+  max-width:850px;
+  margin:auto;
+  padding:20px;
+}
+:where(#player-rules) .primerNav,:where(#player-rules) .sheet{
+  background:#fffcf4;
+  border:1px solid #c8c8b7;
+}
+:where(#player-rules) .primerNav{
+  padding:18px 30px;
+  margin-bottom:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+:where(#player-rules) .primerNav h1{
+  font:600 23px/1 Georgia,serif;
+  margin:0;
+}
+:where(#player-rules) .primerNav div{
+  width:100%;
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+}
+:where(#player-rules) .primerNav div a{
+  font-size:.87em;
+}
+:where(#player-rules) .open{
+  font-weight:650;
+}
+:where(#player-rules) .sheet{
+  padding:28px 42px 32px;
+  margin:0 0 18px;
+}
+:where(#player-rules) .folio{
+  display:flex;
+  justify-content:space-between;
+  border-top:4px solid #2a5648;
+  padding-top:8px;
+  color:#51665a;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-size:11px;
+  font-weight:700;
+}
+:where(#player-rules) h2,:where(#player-rules) h3{
+  font-family:Georgia,serif;
+  color:#203e34;
+}
+:where(#player-rules) h2{
+  font-size:35px;
+  line-height:1.04;
+  margin:22px 0 16px;
+}
+:where(#player-rules) h3{
+  font-size:21px;
+  line-height:1.15;
+  margin:20px 0 6px;
+}
+:where(#player-rules) p,:where(#player-rules) ol{
+  margin:7px 0;
+}
+:where(#player-rules) li{
+  padding-left:3px;
+  margin:6px 0;
+}
+:where(#player-rules) ol{
+  padding-left:24px;
+}
+:where(#player-rules) li::marker{
+  font-weight:750;
+  color:#285d50;
+}
+:where(#player-rules) strong{
+  font-weight:680;
+}
+:where(#player-rules) a{
+  color:#145c63;
+  text-underline-offset:2px;
+  text-decoration-thickness:1px;
+}
+:where(#player-rules) a:hover{
+  color:#923e1c;
+}
+:where(#player-rules) table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.92em;
+  line-height:1.34;
+  margin:12px 0;
+}
+:where(#player-rules) td,:where(#player-rules) th{
+  padding:6px 9px;
+  border-bottom:1px solid #d6d7c6;
+  vertical-align:top;
+  text-align:left;
+}
+:where(#player-rules) th{
+  background:#dce7dc;
+  color:#284f42;
+}
+:where(#player-rules) tbody tr:nth-child(even){
+  background:#f2f1e7;
+}
+:where(#player-rules) td:first-child{
+  min-width:96px;
+  font-weight:600;
+}
+:where(#player-rules) a:focus-visible{
+  outline:2px solid #ae623d;
+}
+@media (max-width:600px){:where(#player-rules) main{
+    padding:8px;
+  }
+:where(#player-rules) .sheet,:where(#player-rules) .primerNav{
+    padding:16px 14px;
+  }
+:where(#player-rules) h2{
+    font-size:28px;
+  }
+:where(#player-rules) .book-body{
+    font-size:15px;
+  }
+:where(#player-rules) td,:where(#player-rules) th{
+    padding:5px 4px;
+  }
+:where(#player-rules) td:first-child{
+    min-width:0;
+  }}
+:where(#player-rules) .fieldLookup{padding:18px 30px;background:#fffcf4;border:1px solid #c8c8b7;}
+@media (max-width:600px){:where(#player-rules) .fieldLookup{padding:14px;}}
+@media print{:where(#player-rules) .fieldLookup{display:none;}}
+@media print{:where(#player-rules) .book-body{
+    background:white;
+    font:10.1pt/1.3 "Segoe UI",sans-serif;
+    color:#111;
+  }
+:where(#player-rules) main{
+    padding:0;
+    max-width:none;
+  }
+:where(#player-rules) .primerNav{
+    display:none;
+  }
+:where(#player-rules) .sheet{
+    margin:0;
+    border:0;
+    padding:0;
+    background:white;
+    break-after:page;
+  }
+:where(#player-rules) .sheet:last-of-type{
+    break-after:auto;
+  }
+:where(#player-rules) .folio{
+    font-size:8pt;
+  }
+:where(#player-rules) h2{
+    font-size:23pt;
+    margin:12px 0;
+  }
+:where(#player-rules) h3{
+    font-size:13.6pt;
+    margin:11px 0 4px;
+  }
+:where(#player-rules) p,:where(#player-rules) ol{
+    margin:4px 0;
+  }
+:where(#player-rules) li{
+    margin:4px 0;
+  }
+:where(#player-rules) table{
+    font-size:9.5pt;
+    margin:7px 0;
+  }
+:where(#player-rules) td,:where(#player-rules) th{
+    padding:3px 6px;
+  }
+:where(#player-rules) a{
+    color:inherit;
+  }
+:where(#player-rules) tr{
+    break-inside:avoid;
+  }}
+@media screen{:where(#player-rules) .book-document{
+    color-scheme: dark;
+  }
+:where(#player-rules) .rules-reader,:where(#player-rules) #rulebook{
+    --rules-page: #202c2e;
+    --rules-row: #263437;
+    --rules-header: #304447;
+    --rules-border: #516264;
+    --rules-heading: #f2efe1;
+    --rules-muted: #bbc9c1;
+    --rules-link: #99dad5;
+    --rules-accent: #ead08d;
+    background: #151e22;
+    color: #e6e9df;
+  }
+:where(#player-rules) .rules-reader :is(.primerNav, .sheet, .fieldLookup, .toolbar, .forces),:where(#player-rules) #rulebook{
+    background: var(--rules-page);
+    border-color: var(--rules-border);
+  }
+:where(#player-rules) :is(.rules-reader, #rulebook) :is(h1, h2, h3, strong, summary){
+    color: var(--rules-heading);
+  }
+:where(#player-rules) :is(.rules-reader, #rulebook) :is(.folio, .eyebrow, .page-footer){
+    color: var(--rules-muted);
+    border-color: var(--rules-border);
+  }
+:where(#player-rules) :is(.rules-reader, #rulebook) a{
+    color: var(--rules-link);
+    text-underline-offset: .15em;
+  }
+:where(#player-rules) :is(.rules-reader, #rulebook) a:hover,:where(#player-rules) :is(.rules-reader, #rulebook) li::marker{
+    color: var(--rules-accent);
+  }
+:where(#player-rules) :is(.rules-reader, #rulebook) :focus-visible{
+    outline: 2px solid var(--rules-accent);
+    outline-offset: 3px;
+  }
+:where(#player-rules) :is(.rules-reader, #rulebook) :is(th, td, .page-header),:where(#player-rules) #rulebook .fieldReading :is(.sheet, .fieldLookup){
+    border-color: var(--rules-border);
+  }
+:where(#player-rules) :is(.rules-reader, #rulebook) th,:where(#player-rules) #rulebook .ruleTop{
+    background: var(--rules-header);
+    color: var(--rules-heading);
+  }
+:where(#player-rules) :is(.rules-reader, #rulebook) tbody tr:nth-child(even),:where(#player-rules) .rules-reader .sheet td:first-child,:where(#player-rules) .rules-reader .forces td:first-child{
+    background: var(--rules-row);
+  }
+:where(#player-rules) .rules-reader .toolbar button{
+    background: var(--rules-header);
+    color: var(--rules-heading);
+    border: 1px solid var(--rules-border);
+  }}
+:where(#unit-reference) *{box-sizing:border-box}
+:where(#unit-reference) .book-body{margin:0;color:#201b18;background:#f6f1e8;font-family:"Segoe UI",Arial,sans-serif;font-size:10.55px;line-height:1.31}
+:where(#unit-reference) h1,:where(#unit-reference) h2,:where(#unit-reference) h3,:where(#unit-reference) h4{margin:0;line-height:1.1;letter-spacing:0}
+:where(#unit-reference) h1{font-size:27px;color:#fff3df}
+:where(#unit-reference) h2{font-size:20px;color:#fff3df}
+:where(#unit-reference) h3{font-size:15px;color:#5b1f1a;border-bottom:1px solid #b98e5f;padding-bottom:4px;margin-bottom:6px}
+:where(#unit-reference) h4{font-size:11px;color:#392820;margin:7px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+:where(#unit-reference) p{margin:0 0 4px}
+:where(#unit-reference) ul,:where(#unit-reference) ol{margin:4px 0 6px 18px;padding:0}
+:where(#unit-reference) li{margin:1px 0}
+:where(#unit-reference) .ability-options{margin:2px 0 5px 17px}
+:where(#unit-reference) .ability-options li{padding-left:1px}
+:where(#unit-reference) code{font-family:Consolas,"Segoe UI Mono",monospace;background:#efe0c8;border-radius:3px;padding:0 3px}
+:where(#unit-reference) pre{margin:6px 0 8px;padding:7px 9px;background:#2b2520;color:#fff3df;border-radius:6px;white-space:pre-wrap;font-size:9.3px;break-inside:avoid}
+:where(#unit-reference) table{border-collapse:collapse;width:100%;font-size:9px;margin:4px 0 8px}
+:where(#unit-reference) th,:where(#unit-reference) td{border:1px solid #cdb99e;padding:4px 5px;vertical-align:top}
+:where(#unit-reference) th{background:#eadac1;color:#3b2419;text-align:left;font-weight:700}
+:where(#unit-reference) tr:nth-child(even) td{background:#fff4e3}
+:where(#unit-reference) .topbar{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:10px 12px;background:#2b2520;color:#f6efe3;border-radius:6px;margin-bottom:8px;break-inside:avoid}
+:where(#unit-reference) .subtitle{margin-top:4px;color:#d8c3a3;font-size:11px}
+:where(#unit-reference) .badge{display:inline-block;padding:3px 7px;border-radius:999px;background:#7b1f1b;color:#fff5e6;font-size:10px;font-weight:700;white-space:nowrap}
+:where(#unit-reference) .intro{background:#fffaf1;border:1px solid #d4b98b;border-left:5px solid #7b1f1b;border-radius:0 7px 7px 0;padding:8px 10px;margin-bottom:8px}
+:where(#unit-reference) .card-chapter{break-before:page}
+:where(#unit-reference) .card-chapter.first{break-before:auto}
+:where(#unit-reference) .chapterbar h2{border-bottom:1px solid #b98e5f;padding-bottom:3px}
+:where(#unit-reference) .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;align-items:start}
+:where(#unit-reference) .unit-card{background:#fffaf1;border:1px solid #d4b98b;border-radius:7px;padding:8px;box-shadow:0 1px 0 rgba(90,62,34,.10);break-inside:avoid}
+:where(#unit-reference) .doctrine-cards .unit-card{font-size:10.1px;line-height:1.25;padding:7px}
+:where(#unit-reference) .doctrine-cards .unit-card p{margin-bottom:3px}
+:where(#unit-reference) .span-6{grid-column:span 6}
+:where(#unit-reference) .span-12{grid-column:span 12}
+:where(#unit-reference) .faction-tag{display:inline-block;background:#7b1f1b;color:#fff5e6;border-radius:999px;padding:2px 7px;font-size:9px;font-weight:700;margin-bottom:5px}
+:where(#unit-reference) .statline{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:5px 0 7px}
+:where(#unit-reference) .stat{background:#f1e4cf;border:1px solid #d1b58a;border-radius:5px;padding:5px;min-height:34px}
+:where(#unit-reference) .stat b{display:block;font-size:8px;text-transform:uppercase;color:#6d3b24;margin-bottom:2px}
+:where(#unit-reference) .stat strong{display:block;font-size:11px;color:#241812;font-weight:800}
+:where(#unit-reference) .resources{border-top:1px solid #d4b98b;border-bottom:1px solid #d4b98b;padding:5px 0;margin:5px 0}
+:where(#unit-reference) .summary-block{background:#f1e4cf;border:1px solid #d1b58a;border-radius:5px;padding:5px 6px;margin:3px 0 6px;break-inside:avoid}
+:where(#unit-reference) .summary-row{display:grid;grid-template-columns:38% 1fr;gap:5px;border-bottom:1px solid rgba(123,31,27,.14);padding:2px 0}
+:where(#unit-reference) .summary-row:last-child{border-bottom:0}
+:where(#unit-reference) .summary-row span{color:#6d3b24;font-weight:700}
+:where(#unit-reference) .summary-row strong{font-weight:600;color:#201b18}
+:where(#unit-reference) .trait-block{border-left:4px solid #5b1f1a;padding-left:8px;margin:6px 0}
+:where(#unit-reference) .finder h2{color:#5b1f1a}
+:where(#unit-reference) .table-wrap{break-inside:auto;page-break-inside:auto}
+:where(#unit-reference) .footer{margin-top:8px;font-size:9px;color:#736153;text-align:right}
+@media screen{:where(#unit-reference) .book-body{max-width:1320px;margin:20px auto;padding:0 18px}
+:where(#unit-reference) .topbar{margin-top:0}}
+@media print{:where(#unit-reference) .book-document,:where(#unit-reference) .book-body{height:auto;overflow:visible;background:#fff}
+:where(#unit-reference) .grid{break-inside:auto;page-break-inside:auto}
+:where(#unit-reference) .table-wrap,:where(#unit-reference) table,:where(#unit-reference) tbody{break-inside:auto!important;page-break-inside:auto!important;overflow:visible!important}
+:where(#unit-reference) thead{display:table-header-group}
+:where(#unit-reference) tfoot{display:table-footer-group}
+:where(#unit-reference) tr,:where(#unit-reference) th,:where(#unit-reference) td{break-inside:avoid!important;page-break-inside:avoid!important}
+:where(#unit-reference) .unit-card{overflow:visible}
+:where(#unit-reference) .unit-card.span-12{break-inside:auto!important;page-break-inside:auto!important}
+:where(#unit-reference) .topbar,:where(#unit-reference) .intro{break-inside:avoid;page-break-inside:avoid}}
+:where(#unit-reference) .book-document{scroll-behavior:smooth}
+:where(#unit-reference) [id]{scroll-margin-top:16px}
+:where(#unit-reference) .page-shell{width:min(1540px,calc(100% - 36px));margin:18px auto 28px}
+:where(#unit-reference) .document-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:10px 12px;border-radius:6px;background:#2b2520;color:#f6efe3;margin-bottom:10px;break-inside:avoid}
+:where(#unit-reference) .document-bar h1{font-family:"Segoe UI",Arial,sans-serif}
+:where(#unit-reference) .document-bar .subtitle{margin-top:4px;color:#d8c3a3;font-size:11px}
+:where(#unit-reference) .document-badge{display:inline-block;padding:3px 8px;border-radius:999px;background:#7b1f1b;color:#fff5e6;font-size:10px;font-weight:700;white-space:nowrap}
+:where(#unit-reference) .mobile-nav{display:none;gap:6px;margin-bottom:9px;padding:7px;border:1px solid #d4b98b;border-radius:6px;background:#fffaf1}
+:where(#unit-reference) .mobile-nav a{flex:1 1 120px;padding:6px 8px;border-radius:4px;background:#f1e4cf;text-align:center}
+:where(#unit-reference) .content-shell{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;gap:14px}
+:where(#unit-reference) .side-nav{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto;padding:10px;border:1px solid #d4b98b;border-radius:7px;background:#fffaf1;box-shadow:0 4px 12px rgba(43,37,32,.05);scrollbar-color:#b98e5f transparent;scrollbar-width:thin}
+:where(#unit-reference) .side-home{display:block;margin-bottom:8px;padding:7px 8px;border-radius:4px;background:#2b2520;color:#fff3df;font-family:Georgia,"Times New Roman",serif;font-size:15px;font-weight:700}
+:where(#unit-reference) .side-nav section{margin-top:9px;padding-top:7px;border-top:1px solid #d4b98b}
+:where(#unit-reference) .side-nav h2{margin-bottom:4px;color:#392820;font-size:12px}
+:where(#unit-reference) .side-nav section>a{display:block;padding:4px 6px;border-radius:3px;color:#735f4b;font-size:11px;line-height:1.25}
+:where(#unit-reference) .side-nav section>a.side-sub{margin-left:6px;padding-left:10px;border-left:2px solid #eadac1;font-size:10.5px}
+:where(#unit-reference) .side-nav section>a:hover,:where(#unit-reference) .side-nav section>a:focus-visible{background:#f1e4cf;color:#5b1f1a;outline:none}
+:where(#unit-reference) .content-shell main{min-width:0}
+:where(#unit-reference) .footer{margin-top:10px;padding-top:8px;border-top:1px solid #d4b98b;color:#735f4b;font-size:9px;text-align:right}
+@media screen{:where(#unit-reference) .book-body{max-width:none;margin:0;padding:0}}
+@media screen and (max-width:1040px){:where(#unit-reference) .page-shell{width:min(100% - 24px,980px)}
+:where(#unit-reference) .content-shell{display:block}
+:where(#unit-reference) .side-nav{display:none}
+:where(#unit-reference) .mobile-nav{display:flex;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+:where(#unit-reference) .span-6{grid-column:span 12}}
+@media screen and (max-width:760px){:where(#unit-reference) .book-body{font-size:13px}
+:where(#unit-reference) .document-bar{display:block}
+:where(#unit-reference) .document-bar h1{font-size:23px}
+:where(#unit-reference) .document-badge{margin-top:8px}
+:where(#unit-reference) .statline{grid-template-columns:repeat(2,minmax(0,1fr))}
+:where(#unit-reference) .stat b{font-size:9px}
+:where(#unit-reference) .stat strong{font-size:12px}}
+@media print{:where(#unit-reference) .page-shell{width:100%;margin:0}
+:where(#unit-reference) .side-nav,:where(#unit-reference) .mobile-nav,:where(#unit-reference) .footer{display:none}
+:where(#unit-reference) .content-shell{display:block}
+:where(#unit-reference) .document-bar{break-inside:avoid;page-break-inside:avoid}
+:where(#unit-reference) .unit-card{padding:6px;line-height:1.23}
+:where(#unit-reference) .unit-card p{margin-bottom:3px}
+:where(#unit-reference) .unit-card:has(#zavijah-faith-knights-of-freedom),:where(#unit-reference) .unit-card:has(#taslamar-athani-blackbows){font-size:10px;line-height:1.2}
+:where(#unit-reference) .unit-card h4{margin:4px 0 2px}
+:where(#unit-reference) .trait-block{margin:4px 0}
+:where(#unit-reference) .statline{gap:3px;margin:3px 0 5px}
+:where(#unit-reference) .stat{min-height:0;padding:3px 4px}
+:where(#unit-reference) .resources{padding:3px 0;margin:3px 0}}
+:where(#unit-reference) a{color:#5b1f1a;text-decoration:none;font-weight:700}
+@media screen{:where(#unit-reference) .book-document{ color-scheme: dark; }
+:where(#unit-reference) .book-body{
+    --paper: #202c2e;
+    --raised: #2b3c3e;
+    --line: #506264;
+    --ink: #f2efe1;
+    --muted: #becac3;
+    --gold: #ead08d;
+    --link: #99dad5;
+    background: #151e22;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+:where(#unit-reference) .document-bar,:where(#unit-reference) .topbar,:where(#unit-reference) .side-home{ background: #29393b; }
+:where(#unit-reference) .document-bar{ align-items: center; }
+:where(#unit-reference) .unit-card,:where(#unit-reference) .side-nav,:where(#unit-reference) .mobile-nav{ background: var(--paper); border-color: var(--line); }
+:where(#unit-reference) .unit-card{ padding: 14px; }
+:where(#unit-reference) .grid{ gap: 12px; }
+:where(#unit-reference) .unit-card h3,:where(#unit-reference) .chapterbar h2{ color: var(--ink); border-color: var(--line); }
+:where(#unit-reference) .unit-card h3{ font: 600 21px/1.2 Georgia, serif; margin-bottom: 8px; }
+:where(#unit-reference) .unit-card h4{ color: var(--gold); font-size: 12px; }
+:where(#unit-reference) .doctrine-cards .unit-card{ font-size: inherit; line-height: inherit; padding: 14px; }
+:where(#unit-reference) .doctrine-cards p + p{ margin-top: 7px; }
+:where(#unit-reference) .subtitle,:where(#unit-reference) .document-bar .subtitle,:where(#unit-reference) .footer{ color: var(--muted); font-size: 13px; }
+:where(#unit-reference) .faction-tag{ background: var(--raised); color: var(--gold); font-size: 11px; }
+:where(#unit-reference) .stat,:where(#unit-reference) .summary-block,:where(#unit-reference) code{ background: var(--raised); border-color: var(--line); }
+:where(#unit-reference) .stat{ min-width: 0; overflow-wrap: anywhere; }
+:where(#unit-reference) .stat b{ color: var(--muted); font-size: 10px; }
+:where(#unit-reference) .stat strong{ color: var(--ink); font-size: 14px; }
+:where(#unit-reference) .resources,:where(#unit-reference) .summary-row,:where(#unit-reference) .side-nav section,:where(#unit-reference) .footer{ border-color: var(--line); }
+:where(#unit-reference) .summary-row span{ color: var(--muted); }
+:where(#unit-reference) .summary-row strong,:where(#unit-reference) .side-nav h2,:where(#unit-reference) .side-home{ color: var(--ink); }
+:where(#unit-reference) .trait-block{ border-color: #bca465; }
+:where(#unit-reference) .trait-block p + p{ margin-top: 4px; }
+:where(#unit-reference) .unit-card a,:where(#unit-reference) .rules-link{ color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+:where(#unit-reference) .rules-link{ font-size: 14px; flex-shrink: 0; }
+:where(#unit-reference) .side-nav section > a,:where(#unit-reference) .mobile-nav a{ color: var(--link); font-size: 13px; }
+:where(#unit-reference) .side-nav section > a.side-sub{ font-size: 12px; border-color: var(--line); }
+:where(#unit-reference) .mobile-nav a,:where(#unit-reference) .side-nav section > a:is(:hover, :focus-visible){ background: var(--raised); color: var(--ink); }
+:where(#unit-reference) a:focus-visible,:where(#unit-reference) .side-nav section > a:focus-visible{ outline: 2px solid var(--gold); outline-offset: 2px; }
+:where(#unit-reference) td,:where(#unit-reference) th{ border-color: var(--line); }
+:where(#unit-reference) th{ background: var(--raised); color: var(--ink); }
+:where(#unit-reference) tr:nth-child(even) td{ background: #253436; }
+:where(#unit-reference) table{ font-size: 13px; }}
+@media screen and (max-width: 1040px){:where(#unit-reference) .mobile-nav{ flex-wrap: nowrap; overflow-x: auto; }
+:where(#unit-reference) .mobile-nav a{ flex: 0 0 auto; }
+:where(#unit-reference) [id]{ scroll-margin-top: 65px; }}
+@media print{:where(#unit-reference) .rules-link{ display: none; }}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body { margin: 0; background: #151e22; color: #f2efe1; font-family: "Segoe UI", Arial, sans-serif; }
+.book-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 8px clamp(12px, 3vw, 40px); background: #1c292c; border-bottom: 1px solid #516264; }
+.book-bar h1 { margin: 0; font: 600 clamp(17px, 2vw, 23px)/1.2 Georgia, serif; }
+.book-tabs { display: flex; padding: 3px; gap: 3px; border: 1px solid #526568; border-radius: 7px; }
+.book-tab, .save-file { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 4px; padding: 5px 15px; color: #e6e9df; font-size: 15px; font-weight: 600; text-decoration: none; }
+.book-tab[aria-selected="true"] { color: #172326; background: #ead08d; }
+.save-file { justify-self: end; color: #99dad5; padding-inline: 8px; text-decoration: underline; text-underline-offset: 3px; }
+.book-bar a:focus-visible { outline: 2px solid #99dad5; outline-offset: 2px; }
+.book-panel { min-width: 0; }
+.book-panel[hidden] { display: none; }
+.tabbed body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.tabbed .book-panel { flex: 1; min-height: 0; overflow: auto; }
+.book-document, .book-body { min-height: 100%; }
+#player-rules .lookups h3 { margin: 1.5em 0 .45em; }
+#player-rules .lookups h4 { margin: 1em 0 .4em; }
+#player-rules .lookups pre { margin: .5em 0; padding: .5em .8em; background: var(--rules-row); white-space: pre-wrap; overflow-wrap: anywhere; }
+#player-rules .lookups pre code { font: inherit; }
+#player-rules .lookups .table-wrap { overflow-x: auto; }
+@media (max-width: 680px) {
+  .book-bar { grid-template-columns: 1fr auto; gap: 4px 8px; padding: 4px 12px 6px; }
+  .book-tabs { grid-row: 2; grid-column: 1 / -1; }
+  .book-tab { flex: 1; }
+  .save-file { grid-row: 1; grid-column: 2; }
+  .book-tab, .save-file { min-height: 40px; }
+}
+@supports selector(body:has(:target)) {
+  @media screen {
+    html:not(.tabbed) body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+    html:not(.tabbed) .book-panel { flex: 1; min-height: 0; overflow: auto; }
+  }
+  html:not(.tabbed):not(:has(#unit-reference:target, #unit-reference :target)) #unit-reference,
+  html:not(.tabbed):has(#unit-reference:target, #unit-reference :target) #player-rules { display: none; }
+  html:not(.tabbed):not(:has(#unit-reference:target, #unit-reference :target)) #rules-tab,
+  html:not(.tabbed):has(#unit-reference:target, #unit-reference :target) #units-tab { color: #172326; background: #ead08d; }
+}
+@media print {
+  .book-bar { display: none; }
+  .tabbed body, .tabbed .book-panel:not([hidden]) { display: block; height: auto; overflow: visible; }
+  body { background: white; color: black; }
+}
+</style>
+</head>
+<body>
+<header class="book-bar">
+  <h1>Mass Combat Player Handbook</h1>
+  <nav class="book-tabs" aria-label="Handbook sections">
+    <a class="book-tab" id="rules-tab" href="#player-rules">Player rules</a>
+    <a class="book-tab" id="units-tab" href="#unit-reference">Unit cards</a>
+  </nav>
+  <a class="save-file" href="" download="MassCombat_PlayerRulesAndUnits_RUL_01.htm">Save .htm</a>
+</header>
+<section class="book-panel" id="player-rules" aria-labelledby="rules-tab" tabindex="0">
+  <div class="book-document"><div class="book-body rules-reader"><main><nav class="primerNav"><h1>Mass combat · player rules</h1><div class="fieldContents"><a href="#set-up-the-battle">Set up the battle</a><a href="#strength-and-figures">Strength and figures</a><a href="#give-orders">Give orders</a><a href="#command-sources">Command sources</a><a href="#order-prices-and-reactions">Order prices and reactions</a><a href="#on-the-field">On the field</a><a href="#movement-and-facing">Movement and facing</a><a href="#charge-and-melee">Charge and melee</a><a href="#ranged-fire">Ranged fire</a><a href="#line-relief">Line Relief</a><a href="#withdraw-a-squad">Withdraw a squad</a><a href="#intercept-and-brace">Intercept and Brace</a><a href="#backliner">Backliner</a><a href="#shield-cover-and-heavy-armor">Shield Cover and heavy armor</a><a href="#breaking-and-morale">Breaking and Morale</a><a href="#if-your-own-squad-breaks">If your own squad breaks</a><a href="#rally-and-disorder">Rally and Disorder</a><a href="#retreat">Retreat the army</a><a href="#reference-tables">Reference tables and checks</a></div></nav><article class="sheet"><h2 id="set-up-the-battle">Set up the battle</h2>
+<p>Agree what each side needs to accomplish, how a retreat is scored, where its home line is, and when the battle ends. Place the squads and commanders. Mark the particular squad each attached character actually accompanies. A commander may own more than one piece.</p>
+<p>Record each card’s full Strength, current Strength, figures, Attack, Armor, Move, Morale and Break Shock. Add the fielded squads’ Morale contributions for starting Army Morale. Add their printed Cohesion costs for the army’s burden. Keep the starting burden through the battle. Personal commander Cohesion plus active command sources makes capacity. Count each source once. Use <a href="#lookup-personal-commander-cohesion">Personal Commander Cohesion</a> for the Charisma table and <a href="#lookup-pc-ca-generation">PC CA Generation</a> for training. Record shared and personal CA as described under Command sources. For a mission with a Scale Sensitive objective, use the shared <a href="#lookup-effective-army-size">Effective Army Size</a> rule at launch. Starting Strength adds the points on the cards.</p>
+<h2 id="strength-and-figures">Strength and figures</h2>
+<p>Write <strong>current Strength (figures still in the fight)</strong>. Apply Armor and other defenses, then subtract the final damage from Strength, down to zero. Read the number in parentheses from the new total. Strength is the only damage track. Count a wounded creature or damaged engine while it can still fight.</p>
+<p>Ordinary troops lose one figure per Strength. If a figure has several Strength, divide current Strength by its Strength per figure and round <strong>up</strong>. For a ballista rated at five Strength, write <strong>5 (1)</strong>. Two together start <strong>10 (2)</strong>, fall to <strong>6 (2)</strong>, then <strong>5 (1)</strong> and finally <strong>0 (0)</strong>. If several figures share one Strength, multiply instead. Use full groups at muster. Use the actual number in parentheses for rescue, retreat headcounts and aftermath. When creatures deploy as separate pieces, each keeps its own Strength, attack allowance, cost and footprint.</p>
+<p>An ordinary squad fights at full Attack at <strong>half its printed full Strength</strong> and breaks immediately <strong>below half</strong>, even if it deployed short. A card with a special break or Mauled threshold uses its own rule. An ability triggered by suffering casualties checks for lost Strength. An ability expressly counting individuals checks figures. Piercing or bypassing a prevention effect leaves a card’s printed Strength intact.</p>
+<h2 id="give-orders">Give orders</h2>
+<ol><li>Roll the opening Skirmish contest once. The winner gives the first order. Alternate the opening army in later rounds.</li><li>At the start of each round, refresh shared and personal Command Actions (CA). Divide current generated Cohesion by the army’s total starting Cohesion cost. At a ratio of 1 or more, give the army two free opening squad orders. Below 1 it receives zero. At one half or less, it may spend at most 1 CA for the round.</li><li>On your army’s turn, choose an eligible commander, one of that commander’s squads and its order. Its controller chooses the destination or target. Use the army’s opening allowance on its first two normally paid individual squad orders, one at a time. Step 4 covers cards that require actual CA funding. Both belong to the whole army. Advance, Turn, Charge, Fire, Direct melee, Withdraw, Line Relief and a printed action that uses the squad’s order qualify. Line Relief uses one opening order and marks both participants used.</li><li>Pay the printed cost after the openings. If a card specifically requires a <strong>CA-funded order</strong>, you may pay its base cost now and keep the opening for another squad. A surcharge alone does not fund the base order. A basic order can use shared CA or eligible personal CA. Army commands, paid follow-ups and reactions keep their own costs. A free Banner self-move or a deliberate pass uses an opportunity and preserves the opening.</li><li>Confirm the whole order, resolve any immediate response or follow-up, then give the enemy one opportunity. If one army finishes early, the other may keep issuing orders. Finishing an army expires its unused opening allowance and leaves unspent CA available for eligible reactions. Each squad normally takes one order, one move and one attack per round. Orders expire at the end of the round.</li></ol>
+<h3 id="when-several-players-command-a-side">When several players command a side</h3>
+<p>With <strong>separate allied armies</strong>, mark each player’s squads and calculate each army’s own command resources. Give the allied armies their turns in the agreed order, then give the enemy its turn. A friendly unit in the right square can lend Backliner or Shield Cover across a commander’s boundary. Each contributing unit still spends its own attack when a rule calls for it. A leader who issues an order must still be able to command the recipient.</p>
+<p>With <strong>one shared army</strong>, the DM sets the player order and divides the available CA among them. When the party gets an order, the next player in sequence makes that decision. After the enemy’s opportunity, hand the next friendly decision to the next player. Generate the shared army’s CA and opening allowance once. Keep each personal CA’s normal spending restriction. The commander letters identify who controls each piece in either arrangement.</p>
+<h2 id="command-sources">Command sources</h2>
+<p>An eligible primary PC generates the lower of the relevant trained Level and Complexity, minimum 1 and usual maximum 3 shared CA. Use Skirmish for a company, Warcraft for a formal battle or siege, and Martial for a strategic front. Attribute dice affect the roll. Use trained values for generation. An active secondary leader personally commanding a squad generates 1 personal CA restricted to that squad. A separate command unit adds its printed shared CA. Count a represented leader only once. The drill lets a lieutenant spend personal CA on a basic order to either assigned squad and reserves locally funded printed specials for the officer’s host. At full Cohesion the two openings belong to each army. At half or less the entire army has a 1 CA spending cap.</p>
+<h2 id="order-prices-and-reactions">Order prices and reactions</h2>
+<p>A normal squad order costs 1 CA or one eligible opening. A paid group command buys the common order for all eligible recipients in one friendly opportunity. A special whose price includes an order is paid once. A named follow-up or reaction uses its own stated price at its trigger, once within the card’s limit. Save the CA until that trigger. A naturally free action such as a Banner self-move preserves the opening allowance. Only a printed exception permits an extra move, attack or special.</p>
+<p><strong>Harder</strong> adds 1 CA to the declared action, even when an opening covers its base. The ordering army pays before anything moves. Several Harder effects on the same action add just 1 CA in total unless the scenario explicitly stacks them. An optional upgrade has its own printed price. If the army cannot pay, choose another legal action and keep the unused opening.</p>
+<h2 id="on-the-field">On the field</h2>
+<p>Move the whole footprint along a legal route. Stop an Advance on enemy contact. Choose Charge before moving the cavalry to claim its printed First Strike. Name a target when ordering Fire. A squad left alone stays in place. It defends, can use eligible stationary defenses such as Brace, and fights automatically in edge contact. A voluntary pass marks a fresh squad used and hands play to the opponent for 0 CA. A squad can protect an ally by blocking the route or by using a printed ability. Intercept and Brace lets spears step into a cavalry charge.</p>
+<p>At the exchange resolve opening attacks and Brace, surviving charges and immediate replies, then ordinary simultaneous hits. Apply the printed attack, Armor, break and Morale rules, including saved-CA reactions. Score the mission and any declared retreat at the printed time. The mission defines its home lines and victory conditions.</p>
+<h2 id="movement-and-facing">Movement and facing</h2>
+<p>Move every square of the footprint. A straight or sideways step costs 1 Move. Successive diagonals in the same move cost 1, 2, 1, 2. A quarter-turn around an occupied square costs 1 Move. Check the whole footprint at each step. Advance ends at enemy edge contact. A corner alone allows no melee. A pivot while engaged must preserve existing engagements. Choose Withdraw or legal Line Relief to leave.</p>
+<h2 id="charge-and-melee">Charge and melee</h2>
+<p>Declare Charge and its target before moving. Move at least one full square toward that target and reach it in edge contact. The whole cavalry piece must fit along a clear route within its Move. A pivot on its own can bring the riders into ordinary melee. Bad Ground, a blocking squad or a fortification can close the route. Bracing spears hit first. A surviving charger then uses printed Charge. A surviving defender can reply if its attack is available. The riders’ temporary +1 Armor lasts through that reply. Spears, pikes and explicit anti-charge attacks bypass it. A normal Advance into contact gives an ordinary melee hit.</p>
+<p>At ordinary exchange each eligible squad hits one enemy in edge contact. <strong>Direct melee</strong> names that enemy during orders. With no target order, hit the engaged enemy dealing the most damage to this squad this round. The controller chooses on a tie. Two attackers can both hit the same defender. It normally answers one. Resolve ordinary hits simultaneously. A squad broken by an earlier strike loses its pending attack. Check frontage and the usual cap of three melee and two ranged attackers on one standard target. Add eligible support, subtract Armor once, apply applicable prevention and remove the resulting Strength.</p>
+<h2 id="ranged-fire">Ranged fire</h2>
+<p>Order Fire and name a legal target. Measure the shortest distance between occupied squares using movement-distance counting. Check printed Range, sight and intervening pieces. Direct Fire requires a clear lane. Arcing Fire can pass over allies to a known legal combat target. Cover, enemies, terrain and visibility still apply. A shot ordered before approaching infantry make contact can qualify for an opening shot. Charge and Brace have their own timing.</p>
+<p><strong>Careful Fire</strong> uses one legal shot into friendly melee at −1 Attack before Armor and keeps allies safe. The archer needs permission from its card. <strong>Volley Into Melee</strong> attacks the named enemy at normal Attack. Also hit one friendly squad in that melee at half the modified Attack, rounded down, before its own defenses. Choose the friendly squad most directly in the line of fire, then lowest Armor if unclear, then the DM if still tied. Piercing and precise-target bonuses apply only to the intended enemy unless explicitly granted against the friendly target.</p>
+<h2 id="line-relief">Line Relief</h2>
+<p>Use one opening order or pay 1 CA for two eligible adjacent fighting squads. Both spend their orders. Move the fresh replacement into the threatened position and the relieved squad out along a legal route. The replacement takes an incoming Charge or melee and fights there. The relieved squad gives no reply at that position. Choose this during orders while both footprints fit. Difficult conditions can make it Harder.</p>
+<h2 id="withdraw-a-squad">Withdraw a squad</h2>
+<p>If your squad shares an edge with an enemy, use <strong>Withdraw</strong> to leave. Pick its destination now. It stays for every attack, takes any hits against it and gives no reply. A Charge that reached it deals full Charge damage. After the last hit, move the squad if it still stands and its route is clear. Then resolve Morale.</p>
+<p>Use a free opening order or pay <strong>1 CA</strong>. An unengaged squad moves immediately. If several squads withdraw after combat, move them in the order they declared. If a route is blocked, the squad stays. With <strong>Line Relief</strong>, swap with an eligible fresh ally immediately. The replacement receives any incoming Charge and fights from its new position. <strong>Retreat the entire army</strong> is a separate command.</p>
+<h2 id="intercept-and-brace">Intercept and Brace</h2>
+<p>Ready spears intercept immediately. Unused spears can spend your army’s next order. Step one square into the cavalry’s path and Brace first. One unused ally may step one square to make room.</p>
+<p><strong>Already ready?</strong> Choose the intercept when the enemy declares the Charge. It costs <strong>0 additional CA</strong> and you keep your next order. <strong>Still unused?</strong> Spend your next order on Intercept and Brace. Use a free opening order or pay <strong>1 CA</strong>. Giving any other order or finishing your army’s orders lets this Charge through.</p>
+<p>When an ally makes room, both pieces may step diagonally or swap. Their full footprints must fit. The ally uses its order and move for the round, at no extra CA. Stop the horses at the spears. At the exchange, Brace hits first. If the riders survive, their Charge hits the spears. Readiness lasts one round. Stationary spears can Brace one visible Charge that reaches their front or side for free. A direct Charge against their rear edge bypasses this defense.</p>
+<h2 id="backliner">Backliner</h2>
+<p>A <strong>Backliner +X</strong> touching the rear edge of a friendly squad may lend its attack when that ally hits an enemy in edge contact. Add <strong>X</strong> to the ally’s melee Attack, then subtract the enemy’s Armor <strong>once</strong>. The Backliner must be free of enemy contact and still have its attack. This costs <strong>0 CA</strong> and uses its one attack for the round.</p>
+<p>Check the pieces when the blow lands. At least one square must share the ally’s rear edge. A gap or a corner is insufficient. A squad may move into position on its turn. Pick one Backliner per hit and one hit per Backliner. The front squad chooses its enemy as usual. A Brace, Charge or immediate reply in contact can receive support. When shields reply to a Charge with help from spears, the riders still get their usual charge Armor. A squad that Braces, charges, shoots, withdraws from contact or gives up its attack for Line Relief has spent that attack. Only a squad making its own melee hit can receive support.</p>
+<p>In the simulator, support goes to the first eligible hit unless you choose an ally or hold back before resolving attacks. If two Backliners could help the same hit, use the larger bonus. On a tie either can help. A Backliner’s value adds physical weapon damage. Against special weapon immunity, each contributing weapon must qualify on its own.</p>
+<h2 id="shield-cover-and-heavy-armor">Shield Cover and heavy armor</h2>
+<p>Against <strong>arrows and crossbow bolts</strong>, subtract printed Armor first. <strong>Shield Cover</strong> has two numbers. The first protects the shield squad from the front, even while advancing. The second protects an ally touching its rear edge against shots from that same front. A fully blocked shot has no target. A legal shot from the flank or rear bypasses those shields.</p>
+<p>A unit marked <strong>Heavy armor</strong> gets its printed missile protection from any direction. Use the strongest applicable protection. Leave <strong>1</strong> casualty if the shot penetrated printed Armor. A separate printed effect such as Shield Discipline can still stop that last casualty. Armor-Piercing subtracts from listed Armor only. Keep the shield between the shooter and the rear rank.</p>
+<p>Shield Cover takes the place of the old Shield Wall Armor bonus in simplified battles. The shield bearer spends neither CA nor its attack to protect the formation. These traits apply to individual arrow and bolt hits, including Careful Fire. Resolve friendly volley hits against the friendly target’s own position and defenses. Magic, siege blasts and area effects use their own rules.</p>
+<h2 id="breaking-and-morale">Breaking and Morale</h2>
+<p>Remove a squad when it crosses its break threshold. Resolve any attached character’s fate at the break. Mark the printed Break Shock and any extra loss such as High Value once. When the squad breaks, commit any saved CA for mitigation before seeing the next loss. If the army sees an orderly withdrawal, <strong>Preserve Morale</strong> costs 1 CA and reduces that squad’s Break Shock by 1, minimum 1. Other mitigation may protect the withdrawing troops or rescue wounded. The squad still leaves the battle.</p>
+<p>At the start of Morale, resolve eligible recovery. Subtract the accumulated Break Shock. At 0, stop and resolve the mission’s defeat condition immediately. Godbrand’s exercise calls a rout. Otherwise apply round pressure to each army and check for 0 again. An exercise or small real skirmish costs 1 Morale per army, a pitched battle 2, and a disaster 3 or more. If both armies still stand, resolve declared retreats, objectives and victory under the mission rules. Refresh for the next round if fighting continues. A retreat concedes the field and the mission determines how many figures get home.</p>
+<p>See <a href="#lookup-round-pressure">Round Pressure</a> and <a href="#lookup-army-retreat-resolution">Army Retreat Resolution</a> for pressure modifiers, routes and pursuit.</p>
+<h2 id="if-your-own-squad-breaks">If your own squad breaks</h2>
+<p>In a real battle, check the character physically inside the broken squad immediately. <strong>Strength left? Roll Luck.</strong> On success, escape with the survivors, lose HP equal to half your maximum HP and lose no Life Points (LP). <strong>Failed Luck or 0 Strength?</strong> Set HP to 0, lose half your maximum LP and roll Constitution. On a success you survive those injuries. On a failure the DM decides from the situation whether you are disabled, captured, unconscious or dead.</p>
+<p>For each check, roll a d20 equal to or below the adjusted attribute. The PC leaves active command for the battle unless a rule or resolved scene returns them. In a mock battle use the exercise’s listed consequences. A different squad under the same commander can break without a personal check.</p>
+<p>See <a href="#lookup-pcs-in-broken-squads">PCs In Broken Squads</a> for the shared injury rule.</p>
+<h2 id="rally-and-disorder">Rally and Disorder</h2>
+<p>A leader spends 1 CA to restore 1 Army Morale, once per army per round, or to clear Disorder from an eligible squad. Disorder blocks Charges, specials and complex actions. The squad still fights in contact. It can recover at round end by staying in place, taking no casualties and using neither a Charge nor a special.</p>
+<h2 id="retreat">Retreat the army</h2>
+<p>On a friendly opportunity, a commander spends 1 shared CA to declare an army retreat. The army concedes the field. Its squads still need their own orders to move home. Resolve breaks and Morale first. For an army still standing, apply the mission’s escape result or have a surviving officer directing the retreat make the command check. Use that officer’s own dice. Skirmish is usual in a small battle. Start at difficulty 4 for a clear route or 5 under pressure. Credible pursuit by an enemy commander calls for an opposed roll. Count surviving figures for the aftermath.</p>
+<p>See <a href="#lookup-army-retreat-resolution">Army Retreat Resolution</a> for the margins and route conditions.</p></article><article class="sheet lookups"><h2 id="reference-tables">Reference tables and checks</h2><section><h3 id="lookup-personal-commander-cohesion">Personal Commander Cohesion</h3>
+<p>Personal commander cohesion comes mostly from Charisma.</p>
+<p>Skills, soft traits, military training, noble education, and battlefield experience determine whether the character is allowed to command at that scale. They do not keep adding large amounts of cohesion forever.</p>
+<p>Default table:</p>
+<pre><code>
+Use the commander's effective Charisma to find Personal Commander Cohesion.
+
+Then apply small persistent command modifiers.
+
+</code></pre>
+<p>Use the commander's current effective Charisma score, including durable magic, blessings, curses, injuries, fear effects, or other active modifiers.</p>
+<p>Typical personal cohesion:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Commander Charisma</th><th>Personal Cohesion</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Below command eligibility</td><td>0, or scenario-only</td><td>Not a normal army commander.</td></tr>
+<tr><td>13-15</td><td>12</td><td>Trained baseline commander.</td></tr>
+<tr><td>16-17</td><td>14</td><td>Talented commander.</td></tr>
+<tr><td>18</td><td>16</td><td>Best ordinary battlefield commander range.</td></tr>
+<tr><td>19</td><td>18</td><td>Exceptional presence.</td></tr>
+<tr><td>20</td><td>20</td><td>Heroic or major NPC commander.</td></tr>
+<tr><td>21</td><td>23</td><td>Rare battlefield force of personality.</td></tr>
+<tr><td>22</td><td>26</td><td>Legendary command presence.</td></tr>
+<tr><td>23+</td><td>30</td><td>Maximum normal personal cohesion. Higher needs special rules.</td></tr>
+</tbody></table></div>
+<p>Persistent command modifiers should be small.</p>
+<p>Examples:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Modifier</th><th>Cohesion</th></tr></thead>
+<tbody>
+<tr><td>Recognized lawful authority over this force</td><td>+1</td></tr>
+<tr><td>Soldiers are loyal to this commander personally</td><td>+1</td></tr>
+<tr><td>Strong reputation, oath, religious mandate, or visible heroic presence</td><td>+1</td></tr>
+<tr><td>Clear signals, prepared command post, maps, messengers, or rehearsed doctrine</td><td>+1 to +3</td></tr>
+<tr><td>Poor signals, bad maps, unfamiliar troops, distrust, panic, or unclear authority</td><td>-1 to -5</td></tr>
+<tr><td>Commander lacks required training for this battle scale</td><td>half personal cohesion, or cannot command Complex Actions</td></tr>
+</tbody></table></div>
+<p>For ordinary trained NPC commanders, use 16 as the normal personal cohesion cap. That corresponds to Charisma 18.</p>
+<p>Exceptional commanders can exceed that cap through rare Charisma, supernatural authority, divine mandate, legendary reputation, or major story support.</p>
+<p>Personal commander cohesion stops at 30, reached at Charisma 23. Values above 30 require special rules.</p>
+<p>A strong ordinary commander can equal a strong leader unit. A Charisma 20+ hero can outperform a single leader unit, but command staffs, banner corps, tactician cadres, magical command structures, and doctrine should still matter for large armies.</p>
+<p>Only one primary commander contributes full personal cohesion to an army. Other PCs, lieutenants, and sub-commanders do not add full personal cohesion. They may add listed leader-unit values, reduce Cohesion Cost for assigned squads before battle launch, or contribute +1 to +3 cohesion in their assigned sector if the scenario assigns them a sector command. This is a cohesion adjustment, not extra army CA.</p>
+</section><section><h3 id="lookup-pc-ca-generation">PC CA Generation</h3><p>For normal trait checks, having Complexity above the task's requirement may give bonuses. For CA generation, do not count those surplus-complexity bonuses. CA generation uses the actual trait Level and actual trait Complexity.</p>
+<p>Primary commander rule:</p>
+<pre><code>
+Primary commander CA = lower of relevant trait Level and relevant trait Complexity.
+
+Minimum 1 CA.
+
+Normal PC maximum is 3 CA.
+
+Secondary leader CA = 1 local CA for that leader's own squad only.
+
+</code></pre>
+<p>Use the trait that matches the scale of command:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Battlefield Scale</th><th>Usual Trait</th></tr></thead>
+<tbody>
+<tr><td>Academy mock battle, skirmish, squad command, small company action, most PC-led fights</td><td>Skirmish soft trait</td></tr>
+<tr><td>Formal battle, siege, multi-company action, ruler-system military operation</td><td>Warcraft soft trait</td></tr>
+<tr><td>Truly massive battlefield, strategic army command, national war front</td><td>Martial core trait</td></tr>
+</tbody></table></div>
+</section><section><h3 id="lookup-effective-army-size">Effective Army Size</h3><p>Effective Army Size is a battle-launch measure of command-effective mission scale. It does not claim that two forces with the same value have equal Attack, Armor, Morale, mobility, frontage, magic, or unit quality. Those remain on the unit cards and battlefield.</p>
+<pre><code>
+Effective Army Size = Starting Strength x Effective Size Modifier
+
+</code></pre>
+<p>Round Effective Army Size to the nearest whole number using ordinary nearest rounding.</p>
+
+<p>The launch Effective Size Modifier is the launch Cohesion Ratio, minimum x0 and maximum x2. Use the actual ratio rather than rounding it into a band.</p>
+<p>If Cohesion Cost is 0 and Starting Strength is positive, use x1. If Starting Strength is 0, use x0.</p>
+<h4>Values Used At Battle Launch</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Value</th><th>What Counts</th></tr></thead>
+<tbody>
+<tr><td>Starting Strength</td><td>Current Strength at launch of every unbroken squad assigned to the battle, including reserves, leader squads, and support squads.</td></tr>
+<tr><td>Cohesion Cost</td><td>Full Cohesion Cost of every squad assigned to the army at launch, including reserves, after setup modifiers.</td></tr>
+<tr><td>Cohesion Generated At Launch</td><td>Cohesion from command sources available when the battle launches. A reserve leader or command unit contributes only if a rule says it commands from reserve.</td></tr>
+<tr><td>Excluded</td><td>Broken squads, separate allied armies, genuinely new reinforcements, and fortifications that are terrain rather than squads.</td></tr>
+</tbody></table></div>
+<p>When a Scale-Sensitive requirement needs it, calculate Effective Army Size once at battle launch. Casualties, breaks, withdrawals, rallies, reserve entry, and leader losses do not change it. They already change the actual battlefield through surviving Strength, position, Morale, CA, control, and Advantage.</p>
+</section><section><h3 id="lookup-round-pressure">Round Pressure</h3>
+<p>Round Pressure is automatic Morale loss suffered by the whole army at the end of a round.</p>
+<p>Round Pressure does not damage individual squads.</p>
+<p>Round Pressure represents exhaustion, fear, confusion, shouted orders, smoke, wounds, spent arrows, fatigue, and the general cost of staying in battle.</p>
+<p>Example:</p>
+<pre><code>
+Blue Army has 10 Army Morale.
+
+This is an academy mock battle, so Round Pressure is 1.
+
+At the end of the round, Blue Army Morale becomes 9.
+
+No squad takes casualties from this.
+
+No squad breaks just because Round Pressure happened.
+
+</code></pre>
+<p>Default Round Pressure:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Battle Type</th><th>Round Pressure</th></tr></thead>
+<tbody>
+<tr><td>Controlled academy exercise</td><td>1 Army Morale</td></tr>
+<tr><td>Small real skirmish</td><td>1 Army Morale</td></tr>
+<tr><td>Pitched battle</td><td>2 Army Morale</td></tr>
+<tr><td>Disaster, night panic, magical terror, storm, starvation, rout pressure</td><td>3+ Army Morale</td></tr>
+</tbody></table></div>
+<p>If a rule says to reduce or cancel <code>1 Round Pressure</code>, reduce that round's Round Pressure morale loss by 1, minimum 0. It does not cancel the whole Round Pressure event unless the rule explicitly says all Round Pressure is canceled.</p>
+<p>Example:</p>
+<pre><code>
+A pitched battle has Round Pressure 2.
+
+The army uses a banner effect that reduces Round Pressure by 1.
+
+The army loses 1 Army Morale from Round Pressure this round, not 0.
+
+</code></pre>
+</section><section><h3 id="lookup-army-retreat-resolution">Army Retreat Resolution</h3><p>A Retreat Order declares the army-level withdrawal during Command. It does not move squads for free. Squads use normal movement procedures during the round, and the army-level outcome resolves during Resolution.</p>
+<p>In Spend mode, Advantage can secure a defined retreat result only when the scenario lists that purchase; there is no universal enemy-force-rank price.</p>
+<p>Threshold mode has no generic retreat threshold. A Threshold result may resolve a Retreat Order only when the scenario specifically makes earning or opening an escape route, evacuation, breakthrough, or withdrawal result part of the mission. Such a result uses the normal Threshold fields and its Required Battlefield State must describe the physical route, position, or completed work that makes escape possible.</p>
+<p>Every listed Spend retreat result states:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Entry</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td>Base Cost</td><td>Advantage required before the locked Relative Size Adjustment.</td></tr>
+<tr><td>Scale Sensitive</td><td>Default <code>Yes</code> when withdrawing the force through enemy pressure. Use <code>No</code> for a local extraction whose difficulty is independent of army scale.</td></tr>
+<tr><td>Required Battlefield State</td><td>A real open route, surviving force, access to the route, and any required rear guard, transport, or preparation.</td></tr>
+<tr><td>Result</td><td>Exactly what withdraws cleanly and what remains exposed, abandoned, delayed, or at risk.</td></tr>
+</tbody></table></div>
+<p>If no listed Spend retreat purchase or scenario-specific Threshold escape result resolves, resolve the Retreat Order with a command check.</p>
+<p>The usual skill is Skirmish at the current small-battle scale. The DM may use another relevant skill for either commander when the character's actual method and the battle's scale make it more appropriate.</p>
+<ul>
+<li>If an enemy commander is actively directing credible pursuit, use an opposed roll against that commander.</li>
+<li>Otherwise, use a flat Difficulty. Start at Difficulty 4, then adjust for the actual situation. An ordinary retreat under meaningful battlefield pressure will often become Difficulty 5.</li>
+<li>Relevant conditions include route quality, preparation, rear guards, current Morale, whether the army is in Collapse, enemy position, credible cavalry pursuit, terrain, wounded, supplies, and leader loss.</li>
+<li>Apply each condition once. In an opposed roll, give the modifier only to the side it benefits. In a flat roll, adjust either the commander's result or the Difficulty, never both for the same condition.</li>
+</ul>
+<p>Compare the retreating commander's final result with the Difficulty or opposing commander's final result:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Command Check Result</th><th>Withdrawal Outcome</th></tr></thead>
+<tbody>
+<tr><td>Strong success</td><td>Clean withdrawal with low losses.</td></tr>
+<tr><td>Success</td><td>Withdrawal with expected losses.</td></tr>
+<tr><td>Failure</td><td>Disorderly retreat, extra casualties, or Morale shock.</td></tr>
+<tr><td>Severe failure</td><td>Rout, pursuit, captured wounded, abandoned supplies, or leader danger.</td></tr>
+</tbody></table></div>
+<p>Use these result bands:</p>
+<ul>
+<li>Strong success: the retreating commander wins by 3 or more.</li>
+<li>Success: the retreating commander ties or wins by 1-2.</li>
+<li>Failure: the retreating commander loses by 1-2.</li>
+<li>Severe failure: the retreating commander loses by 3 or more.</li>
+</ul>
+<p>Paying for a retreat result does not remove enemy units or end unrelated fighting. Apply the result exactly as written, including which force elements leave the active battle, then continue until the scenario's End-State Rule is met.</p>
+</section><section><h3 id="lookup-pcs-in-broken-squads">PCs In Broken Squads</h3>
+<p>Use this procedure in a real battle when a PC is personally attached to or fighting inside a squad that breaks. Resolve it immediately after the damage and break. Academy exercises use their listed exercise consequences instead unless the scenario explicitly makes the danger real.</p>
+<ol>
+<li>Check the squad's remaining Strength after damage.</li>
+<li>If any Strength remains, the PC makes one Luck check.</li>
+<li>On a successful Luck check, the PC is among the survivors. They lose Hit Points equal to half their maximum Hit Points and lose no Life Points from the break. The DM may still apply consequences established by the battlefield situation.</li>
+<li>On a failed Luck check, the PC's Hit Points fall to 0 and they lose half their maximum Life Points. They then make a Constitution check. On a success, impose no additional severe consequence and place the PC among the survivors as the situation allows. On a failure, the DM determines whether the PC is disabled, captured, unconscious, or dead from the circumstances of the break.</li>
+<li>If the damage leaves the squad at 0 Strength, skip the Luck check and resolve the failed-Luck result, including the Constitution check.</li>
+</ol>
+<p>The broken squad still leaves active play. By default, the attached PC also leaves the active mass-combat command layer and cannot generate or spend CA, receive squad orders, or make further battlefield contributions during that battle unless an explicit rule or resolved scene returns them.</p>
+</section></article></main></div></div>
+</section>
+<section class="book-panel" id="unit-reference" aria-labelledby="units-tab" tabindex="0">
+  <div class="book-document"><div class="book-body">
+<div class="page-shell" id="top">
+  <header class="document-bar">
+    <div><h1>Mass Combat Unit Reference</h1><div class="subtitle">Alternating orders · Taslamar and the Cathar-Du Empire</div></div>
+    <a class="rules-link" href="#player-rules">Mass combat · player rules</a>
+  </header>
+  <nav class="mobile-nav" aria-label="Unit reference bookmarks">
+    <a href="#doctrine-cards">Doctrine</a><a href="#taslamar-unit-cards">Taslamar</a><a href="#cathar-du-unit-cards">Cathar-Du</a><a href="#faith-unit-cards">Faith Units</a><a href="#support-unit-cards">General Support</a><a href="#template-forces">Template Forces</a>
+  </nav>
+  <div class="content-shell">
+    <aside class="side-nav" aria-label="Mass combat unit bookmarks">
+      <a class="side-home" href="#top">Unit Reference</a>
+      <section><h2>Doctrine</h2><a href="#doctrine-cards">Doctrine Cards</a><a class="side-sub" href="#taslamar-doctrine">Taslamar Doctrine</a><a class="side-sub" href="#cathar-du-doctrine">Cathar-Du Doctrine</a><a class="side-sub" href="#reading-the-cards">Reading the cards</a></section><section><h2>Taslamar</h2><a href="#taslamar-unit-cards">Taslamar Cards</a><a class="side-sub" href="#taslamar-free-company-foot">Free Company Foot</a><a class="side-sub" href="#taslamar-gerevan-shield-infantry">Gerevan Shield Infantry</a><a class="side-sub" href="#taslamar-taslamaran-spear-retinue">Taslamaran Spear Retinue</a><a class="side-sub" href="#taslamar-sea-ward-archers">Sea-Ward Archers</a><a class="side-sub" href="#taslamar-athani-scouts">Athani Scouts</a><a class="side-sub" href="#taslamar-athani-blackbows">Athani Blackbows</a><a class="side-sub" href="#taslamar-mounted-yeomen">Mounted Yeomen</a><a class="side-sub" href="#taslamar-taslamaran-destrier-knights">Taslamaran Destrier Knights</a><a class="side-sub" href="#taslamar-hammer-of-light-lance">Hammer Of Light Lance</a><a class="side-sub" href="#taslamar-leader-gerevan-field-captain">Gerevan Field Captain</a><a class="side-sub" href="#taslamar-leader-banner-of-exile">Banner Of Exile</a></section><section><h2>Cathar-Du</h2><a href="#cathar-du-unit-cards">Cathar-Du Cards</a><a class="side-sub" href="#cathar-du-imperial-levy-mob">Imperial Levy Mob</a><a class="side-sub" href="#cathar-du-imperial-auxiliary-foot">Imperial Auxiliary Foot</a><a class="side-sub" href="#cathar-du-imperial-light-cavalry">Imperial Light Cavalry</a><a class="side-sub" href="#cathar-du-imperial-line-cohort">Imperial Line Cohort</a><a class="side-sub" href="#cathar-du-imperial-spear-cohort">Imperial Spear Cohort</a><a class="side-sub" href="#cathar-du-imperial-arbalestiers">Imperial Arbalestiers</a><a class="side-sub" href="#cathar-du-imperial-heavy-cohort">Imperial Heavy Cohort</a><a class="side-sub" href="#cathar-du-sargas-warpath-guard">Sargas Warpath Guard</a><a class="side-sub" href="#cathar-du-black-horse-cataphracts">Black Horse Cataphracts</a><a class="side-sub" href="#cathar-du-sargas-iron-cohort">Sargas Iron Cohort</a><a class="side-sub" href="#cathar-du-midnight-council-blackhelms">Midnight Council Blackhelms</a><a class="side-sub" href="#cathar-du-landsknecht-pike-company">Landsknecht Pike Company</a><a class="side-sub" href="#cathar-du-landsknecht-doppelsoldner">Landsknecht Doppelsoldner</a><a class="side-sub" href="#cathar-du-landsknecht-heavy-crossbows">Landsknecht Heavy Crossbows</a><a class="side-sub" href="#cathar-du-landsknecht-contract-captain">Landsknecht Contract Captain</a><a class="side-sub" href="#cathar-du-leader-imperial-legate-command-staff">Imperial Legate Command Staff</a><a class="side-sub" href="#cathar-du-leader-kytar-drill-cadre">Kytar Drill Cadre</a><a class="side-sub" href="#cathar-du-leader-sargas-war-standard">Sargas War Standard</a></section><section><h2>Faith Units</h2><a href="#faith-unit-cards">Faith Units Cards</a><a class="side-sub" href="#ain-faith-scalesworn-wardens">Scalesworn Wardens</a><a class="side-sub" href="#ain-faith-white-verdict-templars">White Verdict Templars</a><a class="side-sub" href="#zavijah-faith-free-riders">Free Riders</a><a class="side-sub" href="#zavijah-faith-knights-of-freedom">Knights Of Freedom</a></section><section><h2>General Support</h2><a href="#support-unit-cards">General Support Cards</a><a class="side-sub" href="#general-support-mounted-scout-messenger">Mounted Scout-Messenger</a><a class="side-sub" href="#general-support-field-medics">Field Medics</a></section><section><h2>Template Forces</h2><a href="#template-forces">Template Forces Cards</a><a class="side-sub" href="#template-forces-taslamar-template-1-border-skirmish-troop">Taslamar Template 1: Border Skirmish Troop</a><a class="side-sub" href="#template-forces-taslamar-template-2-shielded-defense-line">Taslamar Template 2: Shielded Defense Line</a><a class="side-sub" href="#template-forces-taslamar-template-3-noble-cavalry-wing">Taslamar Template 3: Noble Cavalry Wing</a><a class="side-sub" href="#template-forces-cathar-du-template-1-provincial-line-detachment">Cathar-Du Template 1: Provincial Line Detachment</a><a class="side-sub" href="#template-forces-cathar-du-template-2-imperial-hammer-line">Cathar-Du Template 2: Imperial Hammer Line</a><a class="side-sub" href="#template-forces-cathar-du-template-3-contracted-quality-company">Cathar-Du Template 3: Contracted Quality Company</a><a class="side-sub" href="#template-forces-template-matchup-notes">Template Matchup Notes</a></section>
+    </aside>
+    <main><section class="card-chapter doctrine-cards first"><div class="topbar chapterbar"><div><h2 id="doctrine-cards">Doctrine Cards</h2><div class="subtitle">Taslamar and the Cathar-Du Empire</div></div><div class="badge">Cards</div></div><div class="grid"><article class="unit-card span-6"><h3 id="taslamar-doctrine">Taslamar Doctrine</h3><p><strong>Local Autonomy.</strong> At full Cohesion, choose the army’s two opening squad orders. Give one on each friendly turn. These are Taslamar’s free openings for the round. A squad left in place can defend and fight in edge contact.</p>
+<p><strong>Exile Fortitude.</strong> When defending, delaying or outnumbered, reduce Taslamar’s first Break Shock of the battle by 1, to a minimum of 0.</p>
+<p><strong>Cavalry Nation.</strong> Taslamaran riders exploit roads, flanks and gaps. Trace a clear route to the target. A blocking formation, braced spear or pike line, fortification, chokepoint or Bad Ground can close that approach. A card or scenario may give the riders a way through.</p>
+<p><strong>Smaller Rosters.</strong> Taslamar usually fields fewer squads than the Empire. Its cavalry and rearguards suit broken ground, raids and delaying actions. An intact Imperial line has the advantage in a head-on battle on open ground.</p></article>
+<article class="unit-card span-6"><h3 id="cathar-du-doctrine">Cathar-Du Doctrine</h3><p><strong>Command Dependent.</strong> At full Cohesion the Empire has the usual two openings. Below full and above half, it has no openings. The first paid order each round that directs a non-exempt Command Dependent squad costs <strong>1 extra CA</strong>. Pay once for the whole order, even if it directs three squads. Later orders cost their normal price. Reactions, Rally and free self-moves leave the surcharge for the next qualifying order. The Warpath Guard and Sargas Iron Cohort are exempt while a Sargas-aligned leader or standard is active.</p>
+<p><strong>Collapse.</strong> At half Cohesion or less, the army can spend <strong>1 CA total</strong>. It can buy one ordinary single-squad order at its normal price, including a Levy Withdraw, or another legal 1 CA action or reaction. A special or group command directing non-exempt Command Dependent troops still owes the surcharge. Other mandatory costs also apply.</p>
+<p><strong>Massed Formation.</strong> When at least two Imperial melee squads in formation attack the same enemy, add 1 damage to one squad’s hit. If a third Imperial melee squad is in that formation and the target breaks from those attacks, gain 1 extra Advantage. Apply Massed Formation once per round. Squads are in formation when they are adjacent in the same line or sector, following the same plan and able to receive the same signal.</p>
+<p><strong>Landsknecht contracts.</strong> The <a href="#cathar-du-landsknecht-pike-company">Pike Company</a>, <a href="#cathar-du-landsknecht-doppelsoldner">Doppelsoldner</a>, <a href="#cathar-du-landsknecht-heavy-crossbows">Heavy Crossbows</a> and <a href="#cathar-du-landsknecht-contract-captain">Contract Captain</a> fight for Cathar-Du as contract troops. Massed Formation and the Legate’s Mass Order apply to them only when their contract, roster, commander or scenario puts them under Imperial formation command. Their own captain can coordinate them with Coin And Oath.</p>
+<p><strong>Imperial Stacking Limit.</strong> Each squad can gain one Imperial command or doctrine damage bonus and one Imperial command or doctrine casualty reduction each round. Cards identify which effects use those limits. Score Advantage under the mission rules.</p>
+<p><strong>Provincial Terrain Doctrine.</strong> When a provincial roster justifies it, give a Levy, Auxiliary, Line or Spear squad one named terrain training trait and add 1 to its Cohesion Cost. Use that trait’s terrain effect. Poor Weather Gear is a scenario drawback.</p></article>
+<article class="unit-card span-12"><h3 id="reading-the-cards">Reading the cards</h3><p><strong>Orders.</strong> Alternate one army opportunity at a time. When generated Cohesion meets or exceeds the army’s starting Cohesion cost, its first two ordinary squad orders are free. Below full Cohesion it gets no openings. At half or less, the whole army can spend at most 1 Command Action (CA) that round. A normal paid squad order costs 1 CA. A card order that includes movement or an attack is paid once. Paid leader commands, upgrades and reactions keep their listed prices. A squad may stay in place and fight in edge contact for free.</p>
+<p><strong>Strength (figures).</strong> Lose Strength after defenses. The number in parentheses is the number still fighting. On these cards each lost Strength removes one figure. An ordinary unit still fights at half its printed full Strength and breaks below half.</p>
+<p><strong>Backliner +X.</strong> If this squad is free of enemy contact and touches a friendly squad’s rear edge, it can spend its attack to add X to that ally’s melee hit. Use one Backliner per hit and subtract the target’s Armor once.</p>
+<p><strong>Shield Cover and heavy armor.</strong> Against an arrow or bolt, subtract listed Armor first. The first Shield Cover number protects the bearer from the front. The second protects an ally touching its rear edge against shots from the same front. Heavy armor protects from any direction. Use the strongest applicable value. If the hit pierced Armor, this protection leaves at least 1 damage. A separate ability can prevent that last loss.</p></article></div></section>
+<section class="card-chapter taslamar-unit-cards "><div class="topbar chapterbar"><div><h2 id="taslamar-unit-cards">Taslamar Unit Cards</h2><div class="subtitle">Infantry, archers, cavalry and leaders</div></div><div class="badge">Cards</div></div><div class="grid"><article class="unit-card span-6"><h3 id="taslamar-free-company-foot">Free Company Foot</h3><div class="faction-tag">Taslamar</div><div class="statline"><div class="stat"><b>Role</b><strong>Melee infantry</strong></div><div class="stat"><b>Attack</b><strong>4 physical</strong></div><div class="stat"><b>Armor</b><strong>1</strong></div><div class="stat"><b>Strength (figures)</b><strong>24 (24)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>4</strong></div><div class="stat"><b>Discipline</b><strong>35</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div><div class="stat"><b>Shield Cover</b><strong>2/1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 1, or Favors 1 for temporary service</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> none</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Hard To Scatter:</strong> If this squad breaks while defending or delaying, reduce its Break Shock loss by 1, minimum 1.</p><p><strong>Use:</strong> dependable infantry for small Taslamaran forces.</p></div></article>
+<article class="unit-card span-6"><h3 id="taslamar-gerevan-shield-infantry">Gerevan Shield Infantry</h3><div class="faction-tag">Taslamar</div><div class="statline"><div class="stat"><b>Role</b><strong>Armored melee infantry</strong></div><div class="stat"><b>Attack</b><strong>4 physical</strong></div><div class="stat"><b>Armor</b><strong>2</strong></div><div class="stat"><b>Strength (figures)</b><strong>20 (20)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>5</strong></div><div class="stat"><b>Discipline</b><strong>40</strong></div><div class="stat"><b>Morale</b><strong>4</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div><div class="stat"><b>Shield Cover</b><strong>2/1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 2, or Finance 1 plus Favors 1</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Standing 1 or Reputation 1</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Shield Cover:</strong> Use this card’s Shield Cover values against arrows and bolts from the front, including while advancing. The second value protects an ally touching the shields’ rear edge.</p><p><strong>Shield Discipline:</strong> While holding the front line, prevent 1 casualty across the round. This can stop the last casualty after Shield Cover.</p><p><strong>Stubborn Line:</strong> While holding the front line, ignore one Disorder trigger per battle.</p><p><strong>Use:</strong> compact elite line troops, strong in equal-number infantry fights.</p></div></article>
+<article class="unit-card span-6"><h3 id="taslamar-taslamaran-spear-retinue">Taslamaran Spear Retinue</h3><div class="faction-tag">Taslamar</div><div class="statline"><div class="stat"><b>Role</b><strong>Anti-cavalry infantry</strong></div><div class="stat"><b>Attack</b><strong>4 physical, Brace 7</strong></div><div class="stat"><b>Armor</b><strong>1</strong></div><div class="stat"><b>Strength (figures)</b><strong>24 (24)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>4</strong></div><div class="stat"><b>Discipline</b><strong>35</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div><div class="stat"><b>Backliner</b><strong>+2</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 1</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Standing 1, or local Taslamaran authority</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Spear attacks:</strong> Both ordinary spear attacks and Brace ignore the charging squad’s +1 Armor.</p><p><strong>Spear Brace:</strong> Stationary spears Brace a visible cavalry Charge that reaches their front or side for <strong>7</strong>, before the riders hit. A direct rear Charge bypasses Brace. This uses their attack.</p><p><strong>Use:</strong> protects Taslamaran infantry and archers from cavalry, but needs positioning.</p></div><div class="trait-block"><h4>Reactions</h4><p><strong>Intercept and Brace:</strong> To protect an ally, ready the spears with one opening order or <strong>1 CA</strong>. When cavalry declares a Charge, the ready spears may step one square into its path and Brace immediately for <strong>0 extra CA</strong>. Fresh spears can instead spend the army’s very next order to intercept for the usual price. One unused ally may step one square to make room, spending its order and move. Both footprints must fit. The riders stop at the spears. If they survive Brace, their Charge hits the spears.</p></div></article>
+<article class="unit-card span-6"><h3 id="taslamar-sea-ward-archers">Sea-Ward Archers</h3><div class="faction-tag">Taslamar</div><div class="statline"><div class="stat"><b>Role</b><strong>Ranged infantry</strong></div><div class="stat"><b>Attack</b><strong>4 physical</strong></div><div class="stat"><b>Armor</b><strong>0</strong></div><div class="stat"><b>Strength (figures)</b><strong>20 (20)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>4</strong></div><div class="stat"><b>Cohesion Cost</b><strong>3</strong></div><div class="stat"><b>Discipline</b><strong>30</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 1, or Favors 1 from a coastal, naval, or free-company contact</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Reputation 1 or Taslamaran/coastal access</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Careful Fire:</strong> Order one legal shot into friendly melee with an opening or <strong>1 CA</strong>. Name the enemy. Use Attack <strong>3</strong> before Armor and spare your allies. This uses the archers’ attack and special action, once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Arcing Fire:</strong> Friendly occupied squares do not block this squad's ranged attacks against a known, legal combat-squad target. Enemy squads and normal terrain, visibility, and fortification blockers still apply. This does not reveal or make legal a hidden leader or support squad, and it does not change the firing-into-melee rules.</p><p><strong>Independent Marksmen:</strong> Use an opening order or <strong>1 CA</strong> to ready the archers in place. At the exchange, choose a visible enemy in friendly melee within Range 4. If the archers are free to shoot, take one Careful Fire shot at Attack 3 for <strong>0 extra CA</strong>. The ready order uses their special action and expires at round end.</p><p><strong>Use:</strong> reliable archers; not the best in the world, but steady and easy to coordinate.</p></div></article>
+<article class="unit-card span-6"><h3 id="taslamar-athani-scouts">Athani Scouts</h3><div class="faction-tag">Taslamar</div><div class="statline"><div class="stat"><b>Role</b><strong>Elite ranged raiders / special forces</strong></div><div class="stat"><b>Attack</b><strong>5 physical ranged, 4 physical melee</strong></div><div class="stat"><b>Armor</b><strong>1</strong></div><div class="stat"><b>Strength (figures)</b><strong>10 (10)</strong></div><div class="stat"><b>Footprint</b><strong>1</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>6</strong></div><div class="stat"><b>Cohesion Cost</b><strong>7</strong></div><div class="stat"><b>Discipline</b><strong>45</strong></div><div class="stat"><b>Morale</b><strong>4</strong></div><div class="stat"><b>Break Shock</b><strong>3</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Special Athani assignment only; unavailable through ordinary recruitment</p><p><strong>Upkeep:</strong> Finance 2 plus Athani technical supply while deployed</p><p><strong>Requirements:</strong> Direct Athani military authorization; unavailable through Assam</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Gravity Traverse:</strong> Use an opening order or pay <strong>1 CA</strong>, once per battle. Move up to 3 squares to an open landing. Cross rough ground, gaps, changes of elevation, open-topped walls or occupied squares. Roofs, sealed structures and magical barriers block the route. If the squad started free of contact, name a legal shot from the landing before the opponent acts. Check it again at the exchange. If engaged there, use the squad’s one melee attack instead. If the squad started in contact, this is a Withdraw. Take incoming hits, give no reply or shot, then move if the squad survives. The traverse uses its move and special action and commits the squad’s coolant for the battle.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Athani Fieldcraft:</strong> Nonmagical forest, rubble, steep slopes, and broken or crowded urban ground do not make this squad's ordinary movement, Withdraw, or scenario-listed scouting work Harder. Physically impassable terrain, sealed fortifications, magical hazards, and explicit scenario obstacles still apply.</p><p><strong>Saboteurs:</strong> When this squad completes a scenario-listed Objective Action that disables or destroys enemy signals, artillery, supplies, transport, fortification mechanisms, or comparable military infrastructure, gain +1 Advantage in addition to the listed result. Each objective can grant this additional Advantage only once per battle.</p><p><strong>High Value:</strong> If broken, Taslamar loses 2 additional Army Morale.</p><p><strong>Use:</strong> cross walls and broken ground, attack exposed support or ranged squads, disable military infrastructure, extract personnel, and leave before line formations can contain them. They are too rare and valuable for ordinary attritional fighting.</p></div></article>
+<article class="unit-card span-6"><h3 id="taslamar-athani-blackbows">Athani Blackbows</h3><div class="faction-tag">Taslamar</div><div class="statline"><div class="stat"><b>Role</b><strong>Super-elite ranged raiders / armor-piercing special forces</strong></div><div class="stat"><b>Attack</b><strong>6 physical ranged, 5 physical melee</strong></div><div class="stat"><b>Armor</b><strong>1</strong></div><div class="stat"><b>Strength (figures)</b><strong>8 (8)</strong></div><div class="stat"><b>Footprint</b><strong>1</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>6</strong></div><div class="stat"><b>Cohesion Cost</b><strong>10</strong></div><div class="stat"><b>Discipline</b><strong>50</strong></div><div class="stat"><b>Morale</b><strong>5</strong></div><div class="stat"><b>Break Shock</b><strong>3</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Named Athani high-command assignment only; never available through ordinary recruitment</p><p><strong>Upkeep:</strong> Finance 3 plus Athani technical supply and blackbow ammunition while deployed</p><p><strong>Requirements:</strong> Direct Athani high-command authorization; unavailable through Assam</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Gravity Traverse:</strong> Use an opening order or pay <strong>1 CA</strong>, once per battle. Move up to 3 squares to an open landing. Cross rough ground, gaps, changes of elevation, open-topped walls or occupied squares. Roofs, sealed structures and magical barriers block the route. If the squad started free of contact, name a legal shot from the landing before the opponent acts. Check it again at the exchange. If engaged there, use the squad’s one melee attack instead. If the squad started in contact, this is a Withdraw. Take incoming hits, give no reply or shot, then move if the squad survives. The traverse uses its move and special action and commits the squad’s coolant for the battle.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Blackbow Arrows:</strong> This squad's legal ranged attacks are Armor-Piercing 2. This reduces only listed unit Armor; it does not reduce cover, terrain, fortification, magical shelter, or similar external protection.</p><p><strong>Athani Fieldcraft:</strong> Nonmagical forest, rubble, steep slopes, and broken or crowded urban ground do not make this squad's ordinary movement, Withdraw, or scenario-listed scouting work Harder. Physically impassable terrain, sealed fortifications, magical hazards, and explicit scenario obstacles still apply.</p><p><strong>Saboteurs:</strong> When this squad completes a scenario-listed Objective Action that disables or destroys enemy signals, artillery, supplies, transport, fortification mechanisms, or comparable military infrastructure, gain +1 Advantage in addition to the listed result. Each objective can grant this additional Advantage only once per battle.</p><p><strong>High Value:</strong> If broken, Taslamar loses 3 additional Army Morale.</p><p><strong>Use:</strong> attack armored or priority formations from unexpected angles, destroy military infrastructure, extract personnel, and escape before line formations can contain them. They are a strategic asset, not attritional ranged infantry.</p></div></article>
+<article class="unit-card span-6"><h3 id="taslamar-mounted-yeomen">Mounted Yeomen</h3><div class="faction-tag">Taslamar</div><div class="statline"><div class="stat"><b>Role</b><strong>Light cavalry</strong></div><div class="stat"><b>Attack</b><strong>5 physical, Charge 6</strong></div><div class="stat"><b>Armor</b><strong>1</strong></div><div class="stat"><b>Strength (figures)</b><strong>16 (16)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>2</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>5</strong></div><div class="stat"><b>Discipline</b><strong>30</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div><div class="stat"><b>Shield Cover</b><strong>2/1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 2, or Favors 1 for one operation</p><p><strong>Upkeep:</strong> Finance 2</p><p><strong>Requirements:</strong> Honor 1 or Reputation 1</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Feigned Withdrawal:</strong> Use an opening order or <strong>1 CA</strong> while engaged by exactly one infantry squad. The Yeomen need a clear retreat route and must be free of rear contact. The infantry chooses its response for free.</p><ul class="ability-options"><li><strong>Hold Position:</strong> The Yeomen Withdraw 1 square. Neither squad deals exchange damage to the other this round.</li><li><strong>Press The Retreat:</strong> The Yeomen remain in position. Both squads deal normal exchange damage, and the Yeomen increase their normal melee damage by 2 for that exchange.</li><li><strong>Limit:</strong> This uses the Yeomen's movement and special action for the round. Limit once per round.</li></ul><p><strong>Swift Chargers:</strong> After a normal Advance, spend <strong>1 extra CA</strong> for one more square if it completes a legal Charge. The riders use their attack and special action for that Charge. Once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Mounted Charge:</strong> Gain +1 Armor through the defender’s immediate reply to a legal mounted Charge. Spears, pikes and explicit anti-charge attacks ignore this bonus.</p><p><strong>Light Cavalry:</strong> This squad uses the core cavalry charge rules and can benefit from Taslamar's Cavalry Nation army trait.</p><p><strong>Use:</strong> divides enemy formations and punishes exposed support units.</p></div></article>
+<article class="unit-card span-6"><h3 id="taslamar-taslamaran-destrier-knights">Taslamaran Destrier Knights</h3><div class="faction-tag">Taslamar</div><div class="statline"><div class="stat"><b>Role</b><strong>Heavy cavalry</strong></div><div class="stat"><b>Attack</b><strong>6 physical, Charge 8</strong></div><div class="stat"><b>Armor</b><strong>2</strong></div><div class="stat"><b>Strength (figures)</b><strong>12 (12)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>2</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>8</strong></div><div class="stat"><b>Discipline</b><strong>45</strong></div><div class="stat"><b>Morale</b><strong>4</strong></div><div class="stat"><b>Break Shock</b><strong>3</strong></div><div class="stat"><b>Backliner</b><strong>+1</strong></div><div class="stat"><b>Shield Cover</b><strong>2/1</strong></div><div class="stat"><b>Heavy armor</b><strong>1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 3, or Finance 2 plus Favors 1</p><p><strong>Upkeep:</strong> Finance 2</p><p><strong>Requirements:</strong> Standing 2, Honor 2, and Reputation 1</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Mounted Charge:</strong> Gain +1 Armor through the defender’s immediate reply to a legal mounted Charge. Spears, pikes and explicit anti-charge attacks ignore this bonus.</p><p><strong>Noble Shock:</strong> Charge deals +1 damage against Disordered or Exposed infantry.</p><p><strong>Spear Breakers:</strong> When this squad is ordered to Charge, spend 1 additional CA with the Charge order. If that Charge is intercepted by a braced spear or pike squad, or is made directly against one, this squad gains +2 Armor against that squad's Brace damage for this Charge. If no eligible spear or pike squad receives the Charge, the additional CA is still spent.</p><p><strong>Expensive Horses:</strong> Recruitment or upkeep can increase in poor supply, bad terrain, or political scarcity.</p><p><strong>Use:</strong> expensive decisive cavalry. Strong, but not something every Taslamaran army can freely field.</p></div></article>
+<article class="unit-card span-6"><h3 id="taslamar-hammer-of-light-lance">Hammer Of Light Lance</h3><div class="faction-tag">Taslamar</div><div class="statline"><div class="stat"><b>Role</b><strong>Elite holy cavalry</strong></div><div class="stat"><b>Attack</b><strong>7 physical/radiant, Charge 9</strong></div><div class="stat"><b>Armor</b><strong>3</strong></div><div class="stat"><b>Strength (figures)</b><strong>8 (8)</strong></div><div class="stat"><b>Footprint</b><strong>1</strong></div><div class="stat"><b>Move</b><strong>2</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>10</strong></div><div class="stat"><b>Discipline</b><strong>50</strong></div><div class="stat"><b>Morale</b><strong>5</strong></div><div class="stat"><b>Break Shock</b><strong>3</strong></div><div class="stat"><b>Backliner</b><strong>+1</strong></div><div class="stat"><b>Shield Cover</b><strong>2/1</strong></div><div class="stat"><b>Heavy armor</b><strong>1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 2 plus Favors 1, or special oath/holy-order access</p><p><strong>Upkeep:</strong> Finance 2</p><p><strong>Requirements:</strong> Honor 2, Piety 2 with the relevant faith/order, and Standing 2 or Reputation 2</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Ride Through:</strong> After a Charge hits, the Lance may move before the defender replies. Choose one.</p><ul class="ability-options"><li><strong>1 CA · Pull back.</strong> Move one square back along the charge line.</li><li><strong>2 CA · Ride through.</strong> Cross the charged squad and stop on the first square beyond its far edge along that line.</li></ul><p>The landing must be open and fit the whole Lance. If the surviving defender still shares a base edge with the riders and has its attack, it replies. This follow-up gives no extra attack.</p><p><strong>Swift Chargers:</strong> After a normal Advance, spend <strong>1 extra CA</strong> for one more square if it completes a legal Charge. The riders use their attack and special action for that Charge. Once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Mounted Charge:</strong> Gain +1 Armor through the defender’s immediate reply to a legal mounted Charge. Spears, pikes and explicit anti-charge attacks ignore this bonus.</p><p><strong>Holy Shock:</strong> Charge deals +1 damage against undead, fiends, oathbreakers, or scenario-marked profane enemies.</p><p><strong>High Value:</strong> If broken, Taslamar loses 3 additional Army Morale.</p><p><strong>Use:</strong> the kind of elite force that wins equal elite fights, but is too rare and politically important to waste.</p></div></article>
+<article class="unit-card span-6"><h3 id="taslamar-leader-gerevan-field-captain">Gerevan Field Captain</h3><div class="faction-tag">Taslamar Leader</div><div class="statline"><div class="stat"><b>Role</b><strong>Leader / lieutenant staff</strong></div><div class="stat"><b>Attack</b><strong>0</strong></div><div class="stat"><b>Armor</b><strong>0</strong></div><div class="stat"><b>Strength (figures)</b><strong>6 (6)</strong></div><div class="stat"><b>Footprint</b><strong>1</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>N/A</strong></div><div class="stat"><b>Cohesion Generated</b><strong>+8</strong></div><div class="stat"><b>CA Generated</b><strong>+1</strong></div><div class="stat"><b>Discipline</b><strong>25</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 1, or Favors 1</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Standing 1 or Reputation 1</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Hold The Line:</strong> Spend 1 CA as a reaction when a friendly squad able to receive this captain's orders breaks and would cause Break Shock. Reduce that Break Shock loss by 1, following the core Break Shock reduction stacking rule. Limit once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>High Value:</strong> If broken, Taslamar loses 2 additional Army Morale.</p><p><strong>Use:</strong> small Taslamaran command staff for skirmish forces, exile companies, and local captains. Adds command bandwidth, scouting leverage, and limited Break Shock control.</p></div></article>
+<article class="unit-card span-6"><h3 id="taslamar-leader-banner-of-exile">Banner Of Exile</h3><div class="faction-tag">Taslamar Leader</div><div class="statline"><div class="stat"><b>Role</b><strong>Leader / morale support</strong></div><div class="stat"><b>Attack</b><strong>0</strong></div><div class="stat"><b>Armor</b><strong>0</strong></div><div class="stat"><b>Strength (figures)</b><strong>10 (10)</strong></div><div class="stat"><b>Footprint</b><strong>1</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>N/A</strong></div><div class="stat"><b>Cohesion Generated</b><strong>+10</strong></div><div class="stat"><b>CA Generated</b><strong>+1</strong></div><div class="stat"><b>Discipline</b><strong>30</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 2, or awarded by scenario authority</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Standing 2 or Honor 2</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Raise The Banner:</strong> Spend <strong>1 CA</strong> on a friendly opportunity or at the start of Morale, before Break Shock. Restore 4 Army Morale, up to starting Morale. Save the CA if you wait for Morale. Once per battle.</p><p><strong>Move the Banner:</strong> On a friendly turn, move the Banner up to its Move for <strong>0 CA</strong>. This uses its turn and keeps the army’s openings.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Hard To Overrun:</strong> When adjacent infantry actually moves on a Withdraw or Line Relief, follow it one legal square for <strong>0 CA</strong>, once per round. The Banner can follow even if it already moved. It gets no later normal move. The infantry travels its usual distance and incoming attacks keep their targets.</p><p><strong>High Value:</strong> If broken, Taslamar loses 3 additional Army Morale.</p><p><strong>Use:</strong> morale and command anchor for Taslamaran defensive lines, delaying actions, and politically meaningful exile forces. Strong if protected, costly if broken.</p></div></article></div></section>
+<section class="card-chapter cathar-du-unit-cards "><div class="topbar chapterbar"><div><h2 id="cathar-du-unit-cards">Cathar-Du Unit Cards</h2><div class="subtitle">Imperial troops, Landsknecht contracts and leaders</div></div><div class="badge">Cards</div></div><div class="grid"><article class="unit-card span-6"><h3 id="cathar-du-imperial-levy-mob">Imperial Levy Mob</h3><div class="faction-tag">Cathar-Du</div><div class="statline"><div class="stat"><b>Role</b><strong>Mass melee infantry</strong></div><div class="stat"><b>Attack</b><strong>2 physical</strong></div><div class="stat"><b>Armor</b><strong>0</strong></div><div class="stat"><b>Strength (figures)</b><strong>40 (40)</strong></div><div class="stat"><b>Footprint</b><strong>3</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>7</strong></div><div class="stat"><b>Discipline</b><strong>15</strong></div><div class="stat"><b>Morale</b><strong>1</strong></div><div class="stat"><b>Break Shock</b><strong>1</strong></div><div class="stat"><b>Backliner</b><strong>+1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 1</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Income 1 tied to a provincial levy, Standing 1, Influence 1, or Imperial/provincial authority</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Command Dependent:</strong> Use the <a href="#cathar-du-doctrine">Cathar-Du Doctrine</a> price when an order directs this squad.</p><p><strong>Pressed Bodies:</strong> To Withdraw from melee, pay <strong>1 CA</strong> for the order even during the openings. Keep the opening when you pay. Apply the Imperial surcharge if due. The Levy takes incoming hits, gives no reply and moves if it survives. Line Relief and an army retreat are also legal exits.</p><p><strong>Use:</strong> cheap bodies, battlefield obstruction, and attrition. Dangerous only in mass or under command.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-imperial-auxiliary-foot">Imperial Auxiliary Foot</h3><div class="faction-tag">Cathar-Du</div><div class="statline"><div class="stat"><b>Role</b><strong>Light infantry</strong></div><div class="stat"><b>Attack</b><strong>3 physical</strong></div><div class="stat"><b>Armor</b><strong>0</strong></div><div class="stat"><b>Strength (figures)</b><strong>30 (30)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>5</strong></div><div class="stat"><b>Discipline</b><strong>20</strong></div><div class="stat"><b>Morale</b><strong>2</strong></div><div class="stat"><b>Break Shock</b><strong>1</strong></div><div class="stat"><b>Backliner</b><strong>+1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 1</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Income 1 tied to provincial support, Influence 1, provincial access, or Imperial authority</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Command Dependent:</strong> Use the <a href="#cathar-du-doctrine">Cathar-Du Doctrine</a> price when an order directs this squad.</p><p><strong>Screen:</strong> Use an opening order or <strong>1 CA</strong> to prepare Screen. Once this round, move 1 casualty from an adjacent Imperial leader or ranged squad to these auxiliaries for <strong>0 extra CA</strong>. Both stay in place. Charges and area attacks still hit the original target. Adjacent Landsknecht pikes qualify if their contract or a surviving Contract Captain expressly permits it.</p><p><strong>Use:</strong> better than levies, still not equal to Taslamaran regulars.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-imperial-light-cavalry">Imperial Light Cavalry</h3><div class="faction-tag">Cathar-Du</div><div class="statline"><div class="stat"><b>Role</b><strong>Light cavalry</strong></div><div class="stat"><b>Attack</b><strong>4 physical, Charge 5</strong></div><div class="stat"><b>Armor</b><strong>1</strong></div><div class="stat"><b>Strength (figures)</b><strong>18 (18)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>2</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>5</strong></div><div class="stat"><b>Discipline</b><strong>25</strong></div><div class="stat"><b>Morale</b><strong>2</strong></div><div class="stat"><b>Break Shock</b><strong>1</strong></div><div class="stat"><b>Shield Cover</b><strong>2/1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 2, or Favors 1</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Income 1 tied to stables / provincial levy, Influence 1, Standing 1, or Imperial / provincial authority</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Probe And Harry:</strong> Use an opening order or <strong>1 CA</strong>. Before moving, announce Pressure Target or Watch Route and name its target or route. Move or make a legal Charge as part of this order.</p><ul class="ability-options"><li><strong>Pressure Target:</strong> Name one Exposed, unbroken ranged, support, scout, or messenger unit. If Imperial Light Cavalry legally attacks that unit this round, deal +1 damage.</li><li><strong>Watch Route:</strong> Name one route tied to a scenario-listed scouting, screening, or pursuit objective. If the cavalry remains unbroken and physically watches or controls that route at Resolution, gain +1 Advantage. Each named objective can grant this reward only once per battle.</li><li><strong>Limit:</strong> This is this squad's special action for the round. Limit once per round.</li></ul></div><div class="trait-block"><h4>Traits</h4><p><strong>Mounted Charge:</strong> Gain +1 Armor through the defender’s immediate reply to a legal mounted Charge. Spears, pikes and explicit anti-charge attacks ignore this bonus.</p><p><strong>Command Dependent:</strong> Use the <a href="#cathar-du-doctrine">Cathar-Du Doctrine</a> price when an order directs this squad.</p><p><strong>Light Cavalry:</strong> This squad uses the core cavalry charge rules, but is not a match for elite Taslamaran cavalry in a fair cavalry duel.</p><p><strong>Use:</strong> ordinary Imperial cavalry for scouting, pursuit, screens, and flank pressure. Useful, but not the Empire's elite horse.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-imperial-line-cohort">Imperial Line Cohort</h3><div class="faction-tag">Cathar-Du</div><div class="statline"><div class="stat"><b>Role</b><strong>Melee infantry</strong></div><div class="stat"><b>Attack</b><strong>4 physical</strong></div><div class="stat"><b>Armor</b><strong>1</strong></div><div class="stat"><b>Strength (figures)</b><strong>32 (32)</strong></div><div class="stat"><b>Footprint</b><strong>3</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>7</strong></div><div class="stat"><b>Discipline</b><strong>25</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div><div class="stat"><b>Shield Cover</b><strong>2/1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 2</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Income 1 tied to a levy / stipend, Standing 1, Influence 1, or Imperial authority</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Lock The Line:</strong> While holding position, spend <strong>1 CA</strong> on a friendly turn to prevent up to 2 casualties across this round. This uses the squad’s special action. This uses the squad’s one Imperial casualty-reduction effect. Once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Command Dependent:</strong> Use the <a href="#cathar-du-doctrine">Cathar-Du Doctrine</a> price when an order directs this squad.</p><p><strong>Shield Cover:</strong> Use this card’s Shield Cover values against arrows and bolts from the front, including while advancing. The second value protects an ally touching the shields’ rear edge.</p><p><strong>Use:</strong> the Empire's practical battlefield backbone.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-imperial-spear-cohort">Imperial Spear Cohort</h3><div class="faction-tag">Cathar-Du</div><div class="statline"><div class="stat"><b>Role</b><strong>Anti-cavalry infantry</strong></div><div class="stat"><b>Attack</b><strong>3 physical, Brace 7</strong></div><div class="stat"><b>Armor</b><strong>1</strong></div><div class="stat"><b>Strength (figures)</b><strong>30 (30)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>6</strong></div><div class="stat"><b>Discipline</b><strong>25</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div><div class="stat"><b>Backliner</b><strong>+2</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 2</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Income 1 tied to a levy / stipend, Standing 1, Influence 1, or Imperial authority</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Spear attacks:</strong> Both ordinary spear attacks and Brace ignore the charging squad’s +1 Armor.</p><p><strong>Command Dependent:</strong> Use the <a href="#cathar-du-doctrine">Cathar-Du Doctrine</a> price when an order directs this squad.</p><p><strong>Spear Wall:</strong> Stationary spears Brace one visible front or side Charge for <strong>7</strong> before the riders hit. A direct rear Charge bypasses Brace. A Brace or a Backliner hit spends the spears’ attack.</p><p><strong>Use:</strong> how Cathar-Du pins cavalry and forces Taslamar to fight on Imperial terms.</p></div><div class="trait-block"><h4>Reactions</h4><p><strong>Intercept and Brace:</strong> To protect an ally, use an opening order or <strong>1 CA</strong> to ready these spears. At the Charge declaration, ready spears may step one square into the path and Brace for <strong>0 extra CA</strong>. Fresh spears may instead spend your army’s very next order to intercept. One unused ally may move one square to make room, spending its order and move. Both pieces must fit. Surviving riders Charge the spears.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-imperial-arbalestiers">Imperial Arbalestiers</h3><div class="faction-tag">Cathar-Du</div><div class="statline"><div class="stat"><b>Role</b><strong>Ranged infantry</strong></div><div class="stat"><b>Attack</b><strong>5 physical</strong></div><div class="stat"><b>Armor</b><strong>0</strong></div><div class="stat"><b>Strength (figures)</b><strong>18 (18)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>3</strong></div><div class="stat"><b>Cohesion Cost</b><strong>5</strong></div><div class="stat"><b>Discipline</b><strong>20</strong></div><div class="stat"><b>Morale</b><strong>2</strong></div><div class="stat"><b>Break Shock</b><strong>1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 2</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Income 1 tied to an armoury / military market, Influence 1, military market access, or Imperial authority</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Armor-Piercing Volley:</strong> Order one shot with an opening or <strong>1 CA</strong>. If the squad stayed still, ignore 1 listed Armor on the intended target. Cover and shields still protect it. A legal Volley Into Melee is included. Resolve its friendly hit without piercing. Careful Fire needs separate permission and its listed cost. Uses the squad’s attack and special action, once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Command Dependent:</strong> Use the <a href="#cathar-du-doctrine">Cathar-Du Doctrine</a> price when an order directs this squad.</p><p><strong>Direct Fire:</strong> Trace the shot from any square occupied by this squad to any square occupied by the target. Every intervening square must be clear of units; terrain, visibility, Range, and firing-into-melee rules still apply.</p><p><strong>Slow Reload:</strong> If the squad moved this round, including forced movement, reduce Attack by 1 when it hits. In melee apply this to its melee Attack of 2.</p><p><strong>Vulnerable In Melee:</strong> If engaged in melee, Attack becomes 2.</p><p><strong>Use:</strong> strong battlefield ranged pressure if protected and ordered.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-imperial-heavy-cohort">Imperial Heavy Cohort</h3><div class="faction-tag">Cathar-Du</div><div class="statline"><div class="stat"><b>Role</b><strong>Heavy infantry</strong></div><div class="stat"><b>Attack</b><strong>5 physical</strong></div><div class="stat"><b>Armor</b><strong>2</strong></div><div class="stat"><b>Strength (figures)</b><strong>24 (24)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>8</strong></div><div class="stat"><b>Discipline</b><strong>30</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div><div class="stat"><b>Heavy armor</b><strong>1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 3</p><p><strong>Upkeep:</strong> Finance 2</p><p><strong>Requirements:</strong> Income 2 tied to a provincial / military estate, Standing 2, Influence 2, or Imperial authority</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Command Dependent:</strong> Use the <a href="#cathar-du-doctrine">Cathar-Du Doctrine</a> price when an order directs this squad.</p><p><strong>Heavy Lockstep:</strong> If ordered by a leader ability that commands several Imperial squads in formation, reduce the first 1 casualty this round and deal +1 damage this round. The damage bonus and casualty reduction are each subject to Imperial Stacking Limit.</p><p><strong>Use:</strong> slow, expensive Imperial pressure infantry.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-sargas-warpath-guard">Sargas Warpath Guard</h3><div class="faction-tag">Cathar-Du</div><div class="statline"><div class="stat"><b>Role</b><strong>Sargas frontline infantry</strong></div><div class="stat"><b>Attack</b><strong>5 physical</strong></div><div class="stat"><b>Armor</b><strong>1</strong></div><div class="stat"><b>Strength (figures)</b><strong>24 (24)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>7</strong></div><div class="stat"><b>Discipline</b><strong>35</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 2 plus Favors 1, or Sargas-aligned military / temple authority</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Piety 1 with Sargas and Influence 1, Standing 1, or Imperial authority</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Warpath Advance:</strong> Pay for the base Advance or directed attack <strong>and 1 extra CA</strong>. You can pay during the openings and keep the opening. Choose <strong>+1 Move</strong> toward the enemy on a clear route, or bypass <strong>1 listed Armor</strong> or <strong>one non-terrain casualty-reduction trait</strong> on the target this round. Resolve the usual movement, Brace, interception and other defenses. This uses the squad’s special action, once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Command Dependent:</strong> While a Sargas-aligned leader or standard is active, this squad is exempt from the Imperial surcharge. Otherwise use <a href="#cathar-du-doctrine">Cathar-Du Doctrine</a>.</p><p><strong>Fear Of The War Road:</strong> After the Guard damages a foe it advanced or charged into, that foe’s first Withdraw, Line Relief, Objective Action or special action next round costs <strong>1 extra CA</strong>, even during an opening. The pressure expires at round end. If the Guard breaks an enemy in the same round as Warpath Advance, gain 1 extra Advantage, once per round.</p><p><strong>Sargas-Aligned:</strong> Can receive Sargas War Standard benefits.</p><p><strong>Use:</strong> aggressive Sargas infantry. Less armored than the Iron Cohort, faster to push, and better at pressuring defensive lines.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-black-horse-cataphracts">Black Horse Cataphracts</h3><div class="faction-tag">Cathar-Du</div><div class="statline"><div class="stat"><b>Role</b><strong>Elite Sargas heavy cavalry</strong></div><div class="stat"><b>Attack</b><strong>6 physical, Charge 9</strong></div><div class="stat"><b>Armor</b><strong>3</strong></div><div class="stat"><b>Strength (figures)</b><strong>10 (10)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>2</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>10</strong></div><div class="stat"><b>Discipline</b><strong>45</strong></div><div class="stat"><b>Morale</b><strong>4</strong></div><div class="stat"><b>Break Shock</b><strong>3</strong></div><div class="stat"><b>Backliner</b><strong>+1</strong></div><div class="stat"><b>Shield Cover</b><strong>2/1</strong></div><div class="stat"><b>Heavy armor</b><strong>1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 4, Finance 3 plus Favors 1, or Sargas noble authority</p><p><strong>Upkeep:</strong> Finance 3</p><p><strong>Requirements:</strong> Piety 2 with Sargas, Standing 2 or Influence 2, and Reputation 1</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Warpath Charge:</strong> Use an opening order or <strong>1 CA</strong> for the Charge and its special action together. Bypass 1 listed Armor or one non-terrain casualty-reduction trait on the target this round. The route, interception, Brace, fortifications and magical protection still apply.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Mounted Charge:</strong> Gain +1 Armor through the defender’s immediate reply to a legal mounted Charge. Spears, pikes and explicit anti-charge attacks ignore this bonus.</p><p><strong>Black Horse Nobility:</strong> Counts as noble Imperial heavy cavalry and Sargas-aligned.</p><p><strong>Thunder Of Sargas:</strong> If this squad breaks an enemy with a charge, Cathar-Du gains +1 Advantage in addition to any normal break reward. Limit once per round.</p><p><strong>High Value:</strong> If broken, Cathar-Du loses 3 additional Army Morale.</p><p><strong>Use:</strong> serious Imperial Sargas cavalry on black destriers. Strong even compared to normal Taslamaran cavalry, but still below the Hammer of Light Lance as a holy elite benchmark.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-sargas-iron-cohort">Sargas Iron Cohort</h3><div class="faction-tag">Cathar-Du</div><div class="statline"><div class="stat"><b>Role</b><strong>Elite heavy infantry</strong></div><div class="stat"><b>Attack</b><strong>5 physical</strong></div><div class="stat"><b>Armor</b><strong>3</strong></div><div class="stat"><b>Strength (figures)</b><strong>20 (20)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>10</strong></div><div class="stat"><b>Discipline</b><strong>40</strong></div><div class="stat"><b>Morale</b><strong>4</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div><div class="stat"><b>Heavy armor</b><strong>1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 3 plus Favors 1, or Sargas-aligned military authority</p><p><strong>Upkeep:</strong> Finance 2</p><p><strong>Requirements:</strong> Piety 2 with Sargas-aligned faith, and Standing 2 or Influence 2</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Command Dependent:</strong> While a Sargas-aligned leader or standard is active, this squad is exempt from the Imperial surcharge. Otherwise use <a href="#cathar-du-doctrine">Cathar-Du Doctrine</a>.</p><p><strong>Fear-Driven Discipline:</strong> Ignore the first Break Shock loss this squad would cause to Cathar-Du when it breaks, if an Imperial leader is still active.</p><p><strong>Dread Advance:</strong> If this squad breaks an enemy squad, Cathar-Du gains +1 Advantage in addition to any normal break reward. Limit once per round.</p><p><strong>Use:</strong> elite Imperial linebreakers. Strong, but still built around command and pressure.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-midnight-council-blackhelms">Midnight Council Blackhelms</h3><div class="faction-tag">Cathar-Du</div><div class="statline"><div class="stat"><b>Role</b><strong>Elite guard infantry</strong></div><div class="stat"><b>Attack</b><strong>5 physical</strong></div><div class="stat"><b>Armor</b><strong>3</strong></div><div class="stat"><b>Strength (figures)</b><strong>10 (10)</strong></div><div class="stat"><b>Footprint</b><strong>1</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>9</strong></div><div class="stat"><b>Discipline</b><strong>40</strong></div><div class="stat"><b>Morale</b><strong>4</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div><div class="stat"><b>Heavy armor</b><strong>1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 3, or Finance 2 plus Favors 1. A Hook on the right patron or Blackmail-derived access can justify availability by DM ruling, but does not replace payment by itself.</p><p><strong>Upkeep:</strong> Finance 2</p><p><strong>Requirements:</strong> Influence 2 and access to the Midnight Council, Reputation 2 with the right patron, or Blackmail / Secret leverage strong enough to force a one-operation attachment by DM ruling</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Night Assault:</strong> On a friendly turn, spend <strong>1 CA</strong> when attacking from hiding, the flank, the rear or magical darkness. Add <strong>2 damage</strong> this round. Resolve strikes and replies in their usual order. Ordinary darkness qualifies only by scenario permission. Uses the special action, once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Adamant Guard:</strong> Reduce the first 1 casualty this squad suffers each round from an armor-piercing attack or from a squad whose Role includes Elite.</p><p><strong>High Value:</strong> If broken, Cathar-Du loses 2 additional Army Morale.</p><p><strong>Use:</strong> dangerous elite troops and bodyguards. They are not meant to beat the Hammer of Light in an even open clash, but they are dangerous under prepared conditions.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-landsknecht-pike-company">Landsknecht Pike Company</h3><div class="faction-tag">Cathar-Du · Landsknecht contract</div><div class="statline"><div class="stat"><b>Role</b><strong>Elite mercenary pike infantry</strong></div><div class="stat"><b>Attack</b><strong>4 physical, Brace 8</strong></div><div class="stat"><b>Armor</b><strong>1</strong></div><div class="stat"><b>Strength (figures)</b><strong>24 (24)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>7</strong></div><div class="stat"><b>Discipline</b><strong>40</strong></div><div class="stat"><b>Morale</b><strong>4</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div><div class="stat"><b>Backliner</b><strong>+3</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 3, or Finance 2 plus Favors 1. A Hook on a contract broker can replace the Favors portion by DM ruling.</p><p><strong>Upkeep:</strong> Finance 2</p><p><strong>Requirements:</strong> Reputation 2 or Standing 1 with mercenary-market access</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Pike attacks:</strong> Both ordinary pike attacks and Brace ignore the charging squad’s +1 Armor.</p><p><strong>Pike Square:</strong> While stationary in open ground, a chokepoint or a prepared position, Brace up to <strong>two</strong> cavalry Charges from different visible approaches for <strong>8</strong> each. The pikes must be free of Disorder and rear engagement. A direct rear Charge bypasses Brace. This uses the pikes’ fighting for the round. Pikes that already lent their attack as a Backliner cannot Brace.</p><p><strong>Bad Contract:</strong> If unpaid, insulted, betrayed, or politically undermined, increase Cohesion Cost by +2 or make the squad unavailable.</p><p><strong>Proud Formation:</strong> Adjacent Imperial auxiliaries with Screen ready can take 1 casualty for these pikes if the contract or a surviving Contract Captain expressly permits it. Permission costs <strong>0 CA</strong>.</p><p><strong>Use:</strong> feared anti-cavalry and formation anchor hired by wealthy Imperial commanders.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-landsknecht-doppelsoldner">Landsknecht Doppelsoldner</h3><div class="faction-tag">Cathar-Du · Landsknecht contract</div><div class="statline"><div class="stat"><b>Role</b><strong>Elite mercenary shock infantry</strong></div><div class="stat"><b>Attack</b><strong>6 physical</strong></div><div class="stat"><b>Armor</b><strong>1</strong></div><div class="stat"><b>Strength (figures)</b><strong>16 (16)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>8</strong></div><div class="stat"><b>Discipline</b><strong>35</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 3, or Finance 2 plus Favors 1. A Hook on a contract broker can replace the Favors portion by DM ruling.</p><p><strong>Upkeep:</strong> Finance 2</p><p><strong>Requirements:</strong> Reputation 2 or Standing 2 with mercenary-market access</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Break The Pike:</strong> Use an opening order or <strong>1 CA</strong> to attack a spear, pike, shield wall or braced formation. The order includes legal movement into contact and <strong>+2 damage</strong> against that target. If the defender stays unbroken, the Doppelsoldner suffer 1 extra casualty in the exchange. Uses the special action, once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Double Pay:</strong> This squad is expensive and politically visible. It should not appear casually in every Imperial army.</p><p><strong>Linebreakers:</strong> If this squad breaks a spear, pike, or shield infantry squad, Cathar-Du gains +1 Advantage in addition to any normal break reward. Limit once per round.</p><p><strong>Exposed To Fire:</strong> Takes +1 damage from ranged attacks if caught in open ground without cover or a screen.</p><p><strong>Use:</strong> flamberge-bearing shock troops used to crack disciplined lines.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-landsknecht-heavy-crossbows">Landsknecht Heavy Crossbows</h3><div class="faction-tag">Cathar-Du · Landsknecht contract</div><div class="statline"><div class="stat"><b>Role</b><strong>Elite mercenary ranged infantry</strong></div><div class="stat"><b>Attack</b><strong>6 physical</strong></div><div class="stat"><b>Armor</b><strong>1</strong></div><div class="stat"><b>Strength (figures)</b><strong>14 (14)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>3</strong></div><div class="stat"><b>Cohesion Cost</b><strong>6</strong></div><div class="stat"><b>Discipline</b><strong>30</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 3</p><p><strong>Upkeep:</strong> Finance 2</p><p><strong>Requirements:</strong> Finance 3 available, and Standing 1 or Influence 1 with mercenary-market access. Blackmail or a Secret against the broker can force access by DM ruling, with retaliation risk.</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Armor-Piercing Volley:</strong> Order one shot with an opening or <strong>1 CA</strong>. If the squad stayed still, ignore 1 listed Armor on the intended target. Cover and shields still protect it. A legal Volley Into Melee is included. Resolve its friendly hit without piercing. Careful Fire needs separate permission and its listed cost. Uses the squad’s attack and special action, once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Contract Ammunition:</strong> If supply is cut or unpaid, Attack -1.</p><p><strong>Direct Fire:</strong> Trace the shot from any square occupied by this squad to any square occupied by the target. Every intervening square must be clear of units; terrain, visibility, Range, and firing-into-melee rules still apply.</p><p><strong>Vulnerable In Melee:</strong> If engaged in melee, Attack becomes 2.</p><p><strong>Use:</strong> expensive contract firepower against armor and elite infantry.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-landsknecht-contract-captain">Landsknecht Contract Captain</h3><div class="faction-tag">Cathar-Du · Landsknecht contract</div><div class="statline"><div class="stat"><b>Role</b><strong>Mercenary leader</strong></div><div class="stat"><b>Attack</b><strong>0</strong></div><div class="stat"><b>Armor</b><strong>0</strong></div><div class="stat"><b>Strength (figures)</b><strong>6 (6)</strong></div><div class="stat"><b>Footprint</b><strong>1</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>N/A</strong></div><div class="stat"><b>Cohesion Generated</b><strong>+8</strong></div><div class="stat"><b>CA Generated</b><strong>+1</strong></div><div class="stat"><b>Discipline</b><strong>25</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 2 plus Favors 1, or contract as part of a Landsknecht package. A Hook on the broker can replace the Favors portion by DM ruling.</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Reputation 2, Standing 2, or a serious noble/mercenary contract</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Coin And Oath:</strong> Spend <strong>1 CA</strong> on a friendly turn. Give up to two eligible Landsknecht squads the same simple order, spending each squad’s order. Alternatively, cancel one contract-related Disorder, refusal or hesitation. Uses the captain’s special action, once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Price Of Pride:</strong> Once per battle, when a Landsknecht leader, leader squad, or leader-led Landsknecht elite action wins a duel, challenge, or elite skirmish, gain +2 Advantage in addition to that duel, challenge, or skirmish reward.</p><p><strong>High Value:</strong> When the captain breaks, choose one consequence. Disorder all friendly Landsknechts, lose 2 extra Army Morale, or name one surviving friendly Landsknecht squad to Withdraw. That squad uses the army’s first turn next round to Withdraw for <strong>0 CA</strong>, keeping its openings. If engaged it takes incoming hits, gives no reply and moves after combat. If it is gone or has no legal destination, choose one of the other consequences.</p><p><strong>Use:</strong> keeps elite mercenaries aligned with the Imperial plan.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-leader-imperial-legate-command-staff">Imperial Legate Command Staff</h3><div class="faction-tag">Cathar-Du Leader</div><div class="statline"><div class="stat"><b>Role</b><strong>Leader / command staff</strong></div><div class="stat"><b>Attack</b><strong>0</strong></div><div class="stat"><b>Armor</b><strong>0</strong></div><div class="stat"><b>Strength (figures)</b><strong>10 (10)</strong></div><div class="stat"><b>Footprint</b><strong>1</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>N/A</strong></div><div class="stat"><b>Cohesion Generated</b><strong>+16</strong></div><div class="stat"><b>CA Generated</b><strong>+2</strong></div><div class="stat"><b>Discipline</b><strong>25</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 2, or assigned by Imperial office</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Standing 2, Influence 2, or Imperial command authority</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Mass Order:</strong> Spend <strong>1 CA</strong> on a friendly turn. Give up to three unused Command Dependent squads in formation the same simple order, such as Advance or Withdraw. Each spends its order. Apply the Imperial surcharge once if due. Keep printed specials separate. Poor signals, broken formation, terrain, weather or the scenario can reduce the number of squads. Uses the Legate’s special action, once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>High Value:</strong> If broken, Cathar-Du loses 4 additional Army Morale.</p><p><strong>Use:</strong> primary Imperial command engine. Keeps Command Dependent squads moving as a formation and should be protected by rank, screens, and terrain.</p></div><div class="trait-block"><h4>Reactions</h4><p><strong>Protected By Rank:</strong> Once per round for <strong>0 CA</strong>, when a direct melee attack, cavalry Charge or direct ranged attack targets the Legate, exchange positions with an eligible adjacent Imperial combat squad before the hit. That squad takes the attack. It must be unbroken, free of rear engagement and able to fit in the exchanged position.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-leader-kytar-drill-cadre">Kytar Drill Cadre</h3><div class="faction-tag">Cathar-Du Leader</div><div class="statline"><div class="stat"><b>Role</b><strong>Leader / discipline support</strong></div><div class="stat"><b>Attack</b><strong>0</strong></div><div class="stat"><b>Armor</b><strong>0</strong></div><div class="stat"><b>Strength (figures)</b><strong>8 (8)</strong></div><div class="stat"><b>Footprint</b><strong>1</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>N/A</strong></div><div class="stat"><b>Cohesion Generated</b><strong>+8</strong></div><div class="stat"><b>CA Generated</b><strong>+1</strong></div><div class="stat"><b>Discipline</b><strong>15</strong></div><div class="stat"><b>Morale</b><strong>1</strong></div><div class="stat"><b>Break Shock</b><strong>1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 1</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Influence 1, military bureaucracy access, or Imperial authority</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Drive Forward:</strong> Spend <strong>1 CA</strong> on a friendly turn to give a Command Dependent squad <strong>+1 damage</strong> this round, within its Imperial stacking limit. After the exchange it suffers 1 command-strain casualty. Only an effect that expressly prevents command strain can stop it. Uses the Cadre’s special action, once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Hated Supervisors:</strong> If broken, Cathar-Du loses no extra Morale beyond Break Shock if at least one Imperial leader remains.</p><p><strong>High Value:</strong> If broken while no other leader remains, Cathar-Du loses 2 additional Army Morale.</p><p><strong>Use:</strong> cheap Imperial discipline and pressure support. Makes Command Dependent squads hit harder at a cost, but is fragile, unpopular, and dangerous to rely on as the last leader.</p></div></article>
+<article class="unit-card span-6"><h3 id="cathar-du-leader-sargas-war-standard">Sargas War Standard</h3><div class="faction-tag">Cathar-Du Leader</div><div class="statline"><div class="stat"><b>Role</b><strong>Religious/morale leader</strong></div><div class="stat"><b>Attack</b><strong>0</strong></div><div class="stat"><b>Armor</b><strong>0</strong></div><div class="stat"><b>Strength (figures)</b><strong>8 (8)</strong></div><div class="stat"><b>Footprint</b><strong>1</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>N/A</strong></div><div class="stat"><b>Cohesion Generated</b><strong>+10</strong></div><div class="stat"><b>CA Generated</b><strong>+1</strong></div><div class="stat"><b>Discipline</b><strong>30</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 2, or assigned by Sargas-aligned authority</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Piety 2 with Sargas faith, and Standing 2 or Influence 2</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Invoke Sargas:</strong> Spend <strong>1 CA</strong> on a friendly opportunity or at the start of Morale before Break Shock. Restore 3 Army Morale or reduce this round’s pressure by 1, minimum 0. Keep the CA in reserve if you wait for Morale. Once per battle.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Holy Authority:</strong> Sargas-aligned squads able to receive the standard's orders ignore the first Disorder Trigger from fear, shock, or Break Shock.</p><p><strong>High Value:</strong> If broken, Cathar-Du loses 3 additional Army Morale.</p><p><strong>Use:</strong> religious morale and command anchor for Sargas-aligned Imperial forces. Helps large formations endure fear, shock, and pressure, but becomes a serious morale liability if broken.</p></div></article></div></section>
+<section class="card-chapter faith-unit-cards "><div class="topbar chapterbar"><div><h2 id="faith-unit-cards">Faith Unit Cards</h2><div class="subtitle">Ain and Zavijah</div></div><div class="badge">Cards</div></div><div class="grid"><article class="unit-card span-6"><h3 id="ain-faith-scalesworn-wardens">Scalesworn Wardens</h3><div class="faction-tag">Ain Faith</div><div class="statline"><div class="stat"><b>Role</b><strong>Defensive faith infantry</strong></div><div class="stat"><b>Attack</b><strong>4 physical</strong></div><div class="stat"><b>Armor</b><strong>2</strong></div><div class="stat"><b>Strength (figures)</b><strong>18 (18)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>5</strong></div><div class="stat"><b>Discipline</b><strong>45</strong></div><div class="stat"><b>Morale</b><strong>4</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div><div class="stat"><b>Shield Cover</b><strong>2/1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Favors 1 from an Ain of Justice temple / order, or special oath access</p><p><strong>Upkeep:</strong> no Finance upkeep in a just cause; otherwise Favors 1 or loss of access by scenario</p><p><strong>Requirements:</strong> Piety 1 with Ain of Justice and Honor 1; no active Heresy or Impiety against Ain of Justice</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Shield The Innocent:</strong> Choose one option below. Limit once per round across all options.</p><ul class="ability-options"><li><strong>Relief:</strong> Use an opening order or <strong>1 CA</strong> to perform Line Relief with an adjacent friendly combat squad. Both squads spend their orders. The Wardens take the threatened position.</li><li><strong>Recovery:</strong> Spend 1 CA immediately when a broken squad or noncombatant group leaves the active fight. Apply one legal Broken Squad Mitigation: Preserve Morale, Cover Withdrawal, or Rescue Wounded. Noncombatant groups can receive Cover Withdrawal or Rescue Wounded, but not Preserve Morale because they cause no Break Shock.</li><li><strong>Interception - Reaction:</strong> Spend <strong>1 saved CA</strong> when a direct attack targets adjacent civilians, wounded, medics, surrendered enemies or a justice-marked squad or objective. Swap legally with the protected squad or move legally into the attacked position. The Wardens take the attack.</li></ul></div><div class="trait-block"><h4>Traits</h4><p><strong>White Scales:</strong> The Wardens refuse orders to attack civilians, use cruelty, punish without evidence, perform a dishonorable ambush or support obvious injustice. They may stay in place, withdraw or protect innocents. Misuse can bring Impiety, Heresy, Shame or loss of future access.</p><p><strong>No Blind Justice:</strong> This squad cannot gain Advantage from Dread, terror, collective punishment, or scapegoating objectives.</p><p><strong>Use:</strong> justice-bound defensive infantry, ideal for protecting civilians, medics, surrendered enemies, or lawful objectives. They are strong moral leverage and bad tools for dirty work.</p></div></article>
+<article class="unit-card span-6"><h3 id="ain-faith-white-verdict-templars">White Verdict Templars</h3><div class="faction-tag">Ain Faith</div><div class="statline"><div class="stat"><b>Role</b><strong>Offensive faith infantry</strong></div><div class="stat"><b>Attack</b><strong>5 physical / radiant</strong></div><div class="stat"><b>Armor</b><strong>2</strong></div><div class="stat"><b>Strength (figures)</b><strong>14 (14)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>7</strong></div><div class="stat"><b>Discipline</b><strong>50</strong></div><div class="stat"><b>Morale</b><strong>4</strong></div><div class="stat"><b>Break Shock</b><strong>3</strong></div><div class="stat"><b>Heavy armor</b><strong>1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Favors 2 from an Ain of Justice temple / order, or special temple writ</p><p><strong>Upkeep:</strong> no Finance upkeep in a just cause; otherwise Favors 1 by campaign operation</p><p><strong>Requirements:</strong> Piety 2 with Ain of Justice, Honor 2, and Reputation 1 or Standing 1</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Verdict Strike:</strong> Spend 1 CA when attacking an oathbreaker, war criminal, undead / fiend / profane target, or scenario-marked unjust commander / unit. Choose before Exchange: deal +2 damage, or ignore all of the target's listed Armor for this attack. If the target is not actually unjust, this action fails and the Templars become Disordered.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Execution Requires Judgment:</strong> This squad refuses attacks framed as intimidation, spectacle, collective punishment, or uncertain guilt.</p><p><strong>High Value:</strong> If broken, the allied side loses 2 additional Army Morale. If broken because they were misused, add likely Honor / Piety consequences.</p><p><strong>Use:</strong> rare justice-templars for striking judged wrongdoers. They should feel powerful only when the commander has done the moral and evidentiary work.</p></div></article>
+<article class="unit-card span-6"><h3 id="zavijah-faith-free-riders">Free Riders</h3><div class="faction-tag">Zavijah Faith</div><div class="statline"><div class="stat"><b>Role</b><strong>Autonomous light cavalry</strong></div><div class="stat"><b>Attack</b><strong>4 physical, Charge 5</strong></div><div class="stat"><b>Armor</b><strong>1</strong></div><div class="stat"><b>Strength (figures)</b><strong>14 (14)</strong></div><div class="stat"><b>Footprint</b><strong>2</strong></div><div class="stat"><b>Move</b><strong>2</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>3</strong></div><div class="stat"><b>Discipline</b><strong>40</strong></div><div class="stat"><b>Morale</b><strong>3</strong></div><div class="stat"><b>Break Shock</b><strong>2</strong></div><div class="stat"><b>Shield Cover</b><strong>2/1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Favors 1 from Zavijah / Enlightenment networks, or special oath access</p><p><strong>Upkeep:</strong> Finance 1 or Favors 1 by campaign operation</p><p><strong>Requirements:</strong> Piety 1 with Zavijah / Enlightenment faith and Reputation 1 or Honor 1</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Break The Chain:</strong> Use an opening order or <strong>1 CA</strong> for Line Relief with an adjacent friendly combat squad. The ally withdraws one legal square. The riders take its place and fight there. Enemy pieces, fortifications and closed routes still block movement. Uses the riders’ movement and special action, once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Mounted Charge:</strong> Gain +1 Armor through the defender’s immediate reply to a legal mounted Charge. Spears, pikes and explicit anti-charge attacks ignore this bonus.</p><p><strong>Autonomous Riders:</strong> On a friendly turn, the DM may give these unused riders an order for <strong>0 CA</strong> to pursue their briefed mission of freedom, rescue or disruption. Keep the army’s openings. The commander can pay for a printed action. Precise timing, cruelty, terror, prisoner-taking or oppression needs their consent. Without a clear briefing or a message changing their mission, the riders follow their own judgment to rescue people and minimize harm.</p><p><strong>Dismount Trained:</strong> Can dismount or remount as part of movement in terrain where cavalry charge is impossible. When dismounted, lose Charge for that round but fight as infantry with Attack 4.</p><p><strong>Refuse The Chain:</strong> If the battle goal supports slavery, oppression, forced surrender of innocents, or tyranny, they may refuse, withdraw, or protect the oppressed instead.</p><p><strong>Use:</strong> fast disruption, rescue, retreat protection, and command harassment. Best with broad intent rather than tight obedience.</p></div></article>
+<article class="unit-card span-6"><h3 id="zavijah-faith-knights-of-freedom">Knights Of Freedom</h3><div class="faction-tag">Zavijah Faith</div><div class="statline"><div class="stat"><b>Role</b><strong>Autonomous heavy cavalry / dismounted elite</strong></div><div class="stat"><b>Attack</b><strong>6 physical, Charge 8</strong></div><div class="stat"><b>Armor</b><strong>2</strong></div><div class="stat"><b>Strength (figures)</b><strong>10 (10)</strong></div><div class="stat"><b>Footprint</b><strong>1</strong></div><div class="stat"><b>Move</b><strong>2</strong></div><div class="stat"><b>Range</b><strong>melee</strong></div><div class="stat"><b>Cohesion Cost</b><strong>5</strong></div><div class="stat"><b>Discipline</b><strong>50</strong></div><div class="stat"><b>Morale</b><strong>4</strong></div><div class="stat"><b>Break Shock</b><strong>3</strong></div><div class="stat"><b>Backliner</b><strong>+1</strong></div><div class="stat"><b>Shield Cover</b><strong>2/1</strong></div><div class="stat"><b>Heavy armor</b><strong>1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Favors 2 from Zavijah / Enlightenment networks, or special oath access</p><p><strong>Upkeep:</strong> Finance 2 or Favors 1 by campaign operation</p><p><strong>Requirements:</strong> Piety 2 with Zavijah, Reputation 2, Honor 1, and no active Shame / Heresy against freedom principles</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Unbidden Intervention:</strong> Once per round, on a friendly turn, the DM may use the Knights’ order for <strong>0 CA</strong> when their mission calls for rescue, protecting a retreat, breaking oppression, dueling a tyrant or disrupting command. Stay in place, withdraw, or move or Charge toward an Exposed mission target. This spends their special action and keeps the army’s openings. At declaration the commander may pay <strong>1 CA</strong> to name one mission state. Gain 1 Advantage if it is true at Resolution. The DM directs the Knights.</p><p><strong>Dismount And Hold:</strong> Spend <strong>1 CA</strong> to request this order, or the DM can use mission autonomy when cavalry cannot act. On foot the Knights have Attack 5, Armor 2, Move 1 and no Charge. While protecting a retreat or innocents, reduce an adjacent withdrawing ally’s Break Shock by 1, minimum 1. Remount on a later movement order. It uses their move and special action and they cannot Charge that round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Mounted Charge:</strong> Gain +1 Armor through the defender’s immediate reply to a legal mounted Charge. Spears, pikes and explicit anti-charge attacks ignore this bonus.</p><p><strong>Knights Of Freedom:</strong> They receive broad plans and judge the field themselves. They are DM-controlled allied forces, not player-controlled cavalry, unless a scenario explicitly says otherwise. Low Cohesion Cost represents autonomous judgment, not obedience. If unbriefed, misbriefed, or retasked mid-battle without a clear message, they pursue their own best reading of rescue, freedom, anti-tyranny, and minimizing harm.</p><p><strong>Spear Breakers:</strong> When this squad chooses to Charge, its allied commander may spend 1 additional CA as the Charge is declared. If that Charge is intercepted by a braced spear or pike squad, or is made directly against one, this squad gains +2 Armor against that squad's Brace damage for this Charge. If no eligible spear or pike squad receives the Charge, the additional CA is still spent. Paying this CA does not give the commander control of the Knights or choose their target.</p><p><strong>No Tyrant's Lance:</strong> They refuse missions whose goal is oppression, coercive control of innocents, slave-taking, or silencing lawful dissent.</p><p><strong>High Value:</strong> If broken, the allied side loses 3 additional Army Morale.</p><p><strong>Use:</strong> elite autonomous cavalry for rescue, disruption, retreats, and anti-tyrant action. Strong if the commander's purpose aligns with freedom; unreliable if used as ordinary noble cavalry.</p></div></article></div></section>
+<section class="card-chapter support-unit-cards "><div class="topbar chapterbar"><div><h2 id="support-unit-cards">Support Unit Cards</h2><div class="subtitle">Scouts and medics</div></div><div class="badge">Cards</div></div><div class="grid"><article class="unit-card span-6"><h3 id="general-support-mounted-scout-messenger">Mounted Scout-Messenger</h3><div class="faction-tag">General Support</div><div class="statline"><div class="stat"><b>Role</b><strong>Scout / messenger support</strong></div><div class="stat"><b>Attack</b><strong>0</strong></div><div class="stat"><b>Armor</b><strong>0</strong></div><div class="stat"><b>Strength (figures)</b><strong>4 (4)</strong></div><div class="stat"><b>Footprint</b><strong>1</strong></div><div class="stat"><b>Move</b><strong>3</strong></div><div class="stat"><b>Range</b><strong>N/A</strong></div><div class="stat"><b>Cohesion Cost</b><strong>2</strong></div><div class="stat"><b>Discipline</b><strong>30</strong></div><div class="stat"><b>Morale</b><strong>1</strong></div><div class="stat"><b>Break Shock</b><strong>1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 1, or Favors 1</p><p><strong>Upkeep:</strong> Finance 1 if retained beyond a single scenario; 0 only if scenario-provided</p><p><strong>Requirements:</strong> access to horses, military staff, trained scouts, or a plausible local courier network</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Reconnoiter:</strong> Use an opening order or <strong>1 CA</strong> to scout a route, position, army group or hidden path the scout can plausibly reach. The scenario sets travel time, risk and what the scout can learn.</p><p><strong>Carry Message:</strong> Use an opening order or <strong>1 CA</strong> to carry an order or report between friendly armies. On a clear route it arrives at the start of the receiver’s next opportunity. Use a longer travel time if the mission gives one. The receiver pays normally to act. An army that has finished orders waits until next round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Small Target:</strong> This unit cannot hold objectives, raise objective standards or control markers, or count as a combat squad for objective control.</p><p><strong>Use:</strong> fast battlefield information and order relay without creating a new scouting subsystem.</p></div><div class="trait-block"><h4>Reactions</h4><p><strong>Noncombatant Scout:</strong> Just before the exchange, an engaged scout can escape one legal square for <strong>0 CA</strong>, even if it already moved. If it has no escape or still touches an enemy combat squad after moving, it breaks. A Charge that loses contact cannot hit it. Once per round. The scout has used its movement.</p></div></article>
+<article class="unit-card span-6"><h3 id="general-support-field-medics">Field Medics</h3><div class="faction-tag">General Support</div><div class="statline"><div class="stat"><b>Role</b><strong>Medical support</strong></div><div class="stat"><b>Attack</b><strong>0</strong></div><div class="stat"><b>Armor</b><strong>0</strong></div><div class="stat"><b>Strength (figures)</b><strong>8 (8)</strong></div><div class="stat"><b>Footprint</b><strong>1</strong></div><div class="stat"><b>Move</b><strong>1</strong></div><div class="stat"><b>Range</b><strong>support; same or adjacent square</strong></div><div class="stat"><b>Cohesion Cost</b><strong>2</strong></div><div class="stat"><b>Discipline</b><strong>25</strong></div><div class="stat"><b>Morale</b><strong>2</strong></div><div class="stat"><b>Break Shock</b><strong>1</strong></div></div><div class="resources"><p><strong>Recruitment:</strong> Finance 1, or Favors 1</p><p><strong>Upkeep:</strong> Finance 1</p><p><strong>Requirements:</strong> Medicine 1, temple support, civic institution support, or military medical staff</p></div><div class="trait-block"><h4>Actions</h4><p><strong>Battlefield Treatment:</strong> Spend 1 CA when a friendly squad in the same or an adjacent square takes casualties. Reduce those casualties by 1, minimum 0. This is this squad's special action for the round. Limit once per round.</p><p><strong>Triage The Broken:</strong> Spend 1 CA when a friendly squad in the same or an adjacent square breaks. Improve that squad's aftermath: reduce killed / missing / captured / routed consequences by half, or convert the first severe casualty consequence into wounded. This does not return the squad to combat.</p></div><div class="trait-block"><h4>Reactions</h4><p><strong>Steady The Wounded:</strong> Spend 1 CA as a reaction when a friendly squad in the same or an adjacent square would cause Break Shock. Reduce the Army Morale loss from that Break Shock by 1, minimum 1. This follows the core Break Shock reduction stacking rule. Limit once per round.</p></div><div class="trait-block"><h4>Traits</h4><p><strong>Protected Staff:</strong> Field Medics cannot attack or hold objectives. Deliberately targeting them in a lawful-war scenario can create Shame, Honor loss, Piety consequences, or Righteous War Accords consequences.</p><p><strong>No Miracle Recovery:</strong> This unit reduces consequences. It does not resurrect dead soldiers, heal casualties back into the same fight, or erase bad command.</p><p><strong>Use:</strong> casualty control, lawful-war texture, and post-battle aftermath.</p></div></article></div></section>
+<section class="card-chapter template-forces "><div class="topbar chapterbar"><div><h2 id="template-forces">Template Forces</h2><div class="subtitle">Starting forces for the two armies</div></div><div class="badge">Cards</div></div><div class="grid"><article class="unit-card span-6"><h3 id="template-forces-taslamar-template-1-border-skirmish-troop">Taslamar Template 1: Border Skirmish Troop</h3><p>Purpose: mobile mixed force for raids, road fights, exposed support units, broken terrain, and small-field skirmishes.</p>
+<p>Roster:</p>
+<ul>
+<li>Free Company Foot</li>
+<li>Taslamaran Spear Retinue</li>
+<li>Sea-Ward Archers</li>
+<li>Mounted Yeomen</li>
+<li>Gerevan Field Captain</li>
+</ul>
+<p>Summary:</p>
+<div class="summary-block"><div class="summary-row"><span>Bodies</span><strong>90</strong></div><div class="summary-row"><span>Recruitment</span><strong>Finance 6</strong></div><div class="summary-row"><span>Upkeep</span><strong>Finance 6</strong></div><div class="summary-row"><span>Main requirements</span><strong>Standing 1 or Reputation 1, Honor 1 or Reputation 1 for cavalry</strong></div><div class="summary-row"><span>Starting Army Morale</span><strong>15</strong></div><div class="summary-row"><span>Total Cohesion Cost</span><strong>16</strong></div><div class="summary-row"><span>Cohesion Generated</span><strong>22</strong></div><div class="summary-row"><span>Cohesion Ratio</span><strong>1.38</strong></div><div class="summary-row"><span>CA</span><strong>3</strong></div></div>
+<p>Good against:</p>
+<ul>
+<li>exposed archers, support units, medics, mages, or command pieces</li>
+<li>divided Imperial columns</li>
+<li>terrain where cavalry can threaten flanks but infantry can still hold</li>
+</ul>
+<p>Bad against:</p>
+<ul>
+<li>tight spear screens</li>
+<li>dense forests, swamps, streets, and chokepoints that deny cavalry</li>
+<li>large Imperial forces that can pin the center and protect the rear</li>
+</ul></article>
+<article class="unit-card span-6"><h3 id="template-forces-taslamar-template-2-shielded-defense-line">Taslamar Template 2: Shielded Defense Line</h3><p>Purpose: defensive line for bridges, gates, roads, hold points, delaying actions, and anti-cavalry positions.</p>
+<p>Roster:</p>
+<ul>
+<li>2 Gerevan Shield Infantry</li>
+<li>Taslamaran Spear Retinue</li>
+<li>Sea-Ward Archers</li>
+<li>Banner Of Exile</li>
+</ul>
+<p>Summary:</p>
+<div class="summary-block"><div class="summary-row"><span>Bodies</span><strong>94</strong></div><div class="summary-row"><span>Recruitment</span><strong>Finance 8</strong></div><div class="summary-row"><span>Upkeep</span><strong>Finance 5</strong></div><div class="summary-row"><span>Main requirements</span><strong>Standing 2 or Honor 2</strong></div><div class="summary-row"><span>Starting Army Morale</span><strong>17</strong></div><div class="summary-row"><span>Total Cohesion Cost</span><strong>17</strong></div><div class="summary-row"><span>Cohesion Generated</span><strong>24</strong></div><div class="summary-row"><span>Cohesion Ratio</span><strong>1.41</strong></div><div class="summary-row"><span>CA</span><strong>3</strong></div></div>
+<p>Good against:</p>
+<ul>
+<li>cavalry charges</li>
+<li>Imperial mass that cannot bring all bodies to bear</li>
+<li>chokepoints, bridges, gates, streets, and prepared defensive terrain</li>
+</ul>
+<p>Bad against:</p>
+<ul>
+<li>heavy crossbows, siege, mages, or linebreakers that can punish static defense</li>
+<li>scenarios requiring fast movement</li>
+<li>being bypassed or forced to defend multiple objectives at once</li>
+</ul></article>
+<article class="unit-card span-6"><h3 id="template-forces-taslamar-template-3-noble-cavalry-wing">Taslamar Template 3: Noble Cavalry Wing</h3><p>Purpose: decisive cavalry action, fast flank pressure, pursuit, and forcing enemy support units to hide.</p>
+<p>Roster:</p>
+<ul>
+<li>2 Mounted Yeomen</li>
+<li>Taslamaran Destrier Knights</li>
+<li>Free Company Foot</li>
+<li>Gerevan Field Captain</li>
+</ul>
+<p>Summary:</p>
+<div class="summary-block"><div class="summary-row"><span>Bodies</span><strong>74</strong></div><div class="summary-row"><span>Recruitment</span><strong>Finance 9</strong></div><div class="summary-row"><span>Upkeep</span><strong>Finance 8</strong></div><div class="summary-row"><span>Main requirements</span><strong>Standing 2, Honor 2, Reputation 1</strong></div><div class="summary-row"><span>Starting Army Morale</span><strong>16</strong></div><div class="summary-row"><span>Total Cohesion Cost</span><strong>22</strong></div><div class="summary-row"><span>Cohesion Generated</span><strong>22</strong></div><div class="summary-row"><span>Cohesion Ratio</span><strong>1.00</strong></div><div class="summary-row"><span>CA</span><strong>3</strong></div></div>
+<p>Good against:</p>
+<ul>
+<li>exposed ranged units</li>
+<li>isolated leader squads</li>
+<li>loose or divided formations</li>
+<li>open field objectives where speed matters</li>
+</ul>
+<p>Bad against:</p>
+<ul>
+<li>braced spears, pikes, stakes, and prepared kill zones</li>
+<li>Heavy Rain, Snow, Swamp / Marsh, dense Forest, or Streets / Rubble</li>
+<li>battles where nobles refuse the timing or the terrain is beneath their preferred style of war</li>
+</ul></article>
+<article class="unit-card span-6"><h3 id="template-forces-cathar-du-template-1-provincial-line-detachment">Cathar-Du Template 1: Provincial Line Detachment</h3><p>Purpose: cheap Imperial field force for garrison action, basic open-field pressure, and low-resource opposition.</p>
+<p>Roster:</p>
+<ul>
+<li>Imperial Levy Mob</li>
+<li>Imperial Auxiliary Foot</li>
+<li>Imperial Line Cohort</li>
+<li>Imperial Arbalestiers</li>
+<li>Imperial Legate Command Staff</li>
+</ul>
+<p>Summary:</p>
+<div class="summary-block"><div class="summary-row"><span>Bodies</span><strong>130</strong></div><div class="summary-row"><span>Recruitment</span><strong>Finance 8</strong></div><div class="summary-row"><span>Upkeep</span><strong>Finance 5</strong></div><div class="summary-row"><span>Main requirements</span><strong>Income 2 tied to provincial levy, Standing 2, Influence 2, or Imperial authority</strong></div><div class="summary-row"><span>Starting Army Morale</span><strong>11</strong></div><div class="summary-row"><span>Total Cohesion Cost</span><strong>24</strong></div><div class="summary-row"><span>Cohesion Generated</span><strong>30</strong></div><div class="summary-row"><span>Cohesion Ratio</span><strong>1.25</strong></div><div class="summary-row"><span>CA</span><strong>4</strong></div></div>
+<p>Good against:</p>
+<ul>
+<li>equal-cost Taslamaran rosters that cannot reach the Arbalestiers or Legate</li>
+<li>open-field fights where the Line Cohort can pin the center</li>
+<li>low-resource scenarios where body count matters</li>
+</ul>
+<p>Bad against:</p>
+<ul>
+<li>fast cavalry reaching the Arbalestiers or Legate</li>
+<li>broken terrain that splits the Legate's command</li>
+<li>morale pressure, duels, skirmishes, or objectives that punish weak troops</li>
+</ul></article>
+<article class="unit-card span-6"><h3 id="template-forces-cathar-du-template-2-imperial-hammer-line">Cathar-Du Template 2: Imperial Hammer Line</h3><p>Purpose: full-force Imperial pressure for open fields, formal battles, and &quot;the Empire brought the machine&quot; scenarios.</p>
+<p>Roster:</p>
+<ul>
+<li>2 Imperial Levy Mobs</li>
+<li>2 Imperial Line Cohorts</li>
+<li>Imperial Spear Cohort</li>
+<li>Imperial Arbalestiers</li>
+<li>Imperial Legate Command Staff</li>
+<li>Kytar Drill Cadre</li>
+<li>Sargas War Standard</li>
+</ul>
+<p>Summary:</p>
+<div class="summary-block"><div class="summary-row"><span>Bodies</span><strong>218 total, 192 fighting bodies plus command</strong></div><div class="summary-row"><span>Recruitment</span><strong>Finance 15</strong></div><div class="summary-row"><span>Upkeep</span><strong>Finance 9</strong></div><div class="summary-row"><span>Main requirements</span><strong>Imperial authority or Income 2 tied to an Imperial levy, Standing/Influence 2, Sargas Piety 2 for the War Standard</strong></div><div class="summary-row"><span>Starting Army Morale</span><strong>20</strong></div><div class="summary-row"><span>Total Cohesion Cost</span><strong>39</strong></div><div class="summary-row"><span>Cohesion Generated</span><strong>48</strong></div><div class="summary-row"><span>Cohesion Ratio</span><strong>1.23</strong></div><div class="summary-row"><span>CA</span><strong>6</strong></div></div>
+<p>Good against:</p>
+<ul>
+<li>smaller forces on open ground</li>
+<li>cavalry that cannot bypass the Spear Cohort</li>
+<li>defensive lines that cannot hold against repeated Massed Formation pressure</li>
+</ul>
+<p>Bad against:</p>
+<ul>
+<li>leader strikes against Legate, Drill Cadre, or War Standard</li>
+<li>broken terrain that caps multi-squad command abilities and focus fire</li>
+<li>objectives that require speed, subtlety, or orderly withdrawal</li>
+</ul></article>
+<article class="unit-card span-6"><h3 id="template-forces-cathar-du-template-3-contracted-quality-company">Cathar-Du Template 3: Contracted Quality Company</h3><p>Purpose: quality Imperial-aligned mercenary force for fighting elite enemies without relying only on bodies. This is a contract package, not a default standing-legion template.</p>
+<p>Roster:</p>
+<ul>
+<li>Landsknecht Pike Company</li>
+<li>Landsknecht Doppelsoldner</li>
+<li>Landsknecht Heavy Crossbows</li>
+<li>Landsknecht Contract Captain</li>
+<li>Imperial Auxiliary Foot</li>
+<li>Imperial Legate Command Staff</li>
+</ul>
+<p>Summary:</p>
+<div class="summary-block"><div class="summary-row"><span>Bodies</span><strong>100</strong></div><div class="summary-row"><span>Recruitment</span><strong>Finance 14, or Finance 11 plus Favors 1 by contract</strong></div><div class="summary-row"><span>Upkeep</span><strong>Finance 9</strong></div><div class="summary-row"><span>Main requirements</span><strong>Reputation 2, Standing 2, serious mercenary-market access, or Hook / Blackmail-derived broker access by DM ruling</strong></div><div class="summary-row"><span>Starting Army Morale</span><strong>18</strong></div><div class="summary-row"><span>Total Cohesion Cost</span><strong>26</strong></div><div class="summary-row"><span>Cohesion Generated</span><strong>38</strong></div><div class="summary-row"><span>Cohesion Ratio</span><strong>1.46</strong></div><div class="summary-row"><span>CA</span><strong>5</strong></div></div>
+<p>Good against:</p>
+<ul>
+<li>Taslamaran cavalry that must respect pikes</li>
+<li>shield lines vulnerable to Doppelsoldner linebreaking</li>
+<li>armored or elite enemies that dislike heavy crossbows</li>
+</ul>
+<p>The Finance 11 plus Favors 1 option is a negotiated package price for the company as a whole, not a sum of every individual card's alternate recruitment line.</p>
+<p>Bad against:</p>
+<ul>
+<li>unpaid, insulted, betrayed, or politically undermined contracts</li>
+<li>cheap horde pressure that absorbs elite output</li>
+<li>scenarios where mercenary pride, contract demands, or exposed captains become liabilities</li>
+</ul></article>
+<article class="unit-card span-6"><h3 id="template-forces-template-matchup-notes">Template Matchup Notes</h3><p>Use these as scenario instincts, not automatic results.</p>
+<table><thead><tr><th>Matchup</th><th>Expected Shape</th></tr></thead><tbody><tr><td>Border Skirmish Troop vs Provincial Line Detachment</td><td>Taslamar is favored in broken terrain or if cavalry reaches Arbalestiers/Legate. Cathar-Du is favored if it protects the line and keeps the field open.</td></tr><tr><td>Shielded Defense Line vs Imperial Hammer Line</td><td>Taslamar can hold bridges, gates, and chokepoints. Cathar-Du is favored on open ground where all bodies and Massed Formation apply.</td></tr><tr><td>Noble Cavalry Wing vs Contracted Quality Company</td><td>Taslamar is dangerous if it catches crossbows or command exposed. Cathar-Du is favored if pikes are braced and the cavalry must charge honestly.</td></tr><tr><td>Noble Cavalry Wing vs Imperial Hammer Line</td><td>Cathar-Du is favored unless terrain exposes command or denies the spear screen.</td></tr><tr><td>Shielded Defense Line vs Contracted Quality Company</td><td>Contracted Quality can crack the line with Doppelsoldner and heavy crossbows unless Taslamar controls terrain or wins objectives early.</td></tr><tr><td>Border Skirmish Troop vs Imperial Hammer Line</td><td>Taslamar should not try to win by attrition. Its path is objective play, leader pressure, or dividing the Imperial formation.</td></tr></tbody></table></article></div></section><div class="footer">Vanaheim mass combat · unit cards</div></main>
+  </div>
+</div>
+</div></div>
+</section>
+<script>
+(() => {
+  const save = document.querySelector('.save-file');
+  if (location.protocol === 'file:') {
+    const copy = '<!doctype html>\n' + document.documentElement.outerHTML;
+    save.href = URL.createObjectURL(new Blob([copy], {type: 'text/html;charset=utf-8'}));
+  } else {
+    const address = new URL(location.href);
+    address.hash = '';
+    save.href = address.href;
+  }
+  const tabs = Array.from(document.querySelectorAll('.book-tab'));
+  const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+  document.querySelector('.book-tabs').setAttribute('role', 'tablist');
+  document.documentElement.classList.add('tabbed');
+  for (const [index, tab] of tabs.entries()) {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[index].id);
+    panels[index].setAttribute('role', 'tabpanel');
+  }
+
+  function show(hash, focusHeading = false) {
+    const target = document.getElementById(hash.slice(1)) || panels[0];
+    const panel = target.closest('.book-panel') || panels[0];
+    for (const [index, tab] of tabs.entries()) {
+      const active = panels[index] === panel;
+      panels[index].hidden = !active;
+      tab.tabIndex = active ? 0 : -1;
+      tab.setAttribute('aria-selected', String(active));
+    }
+    if (target !== panel && panel.contains(target)) {
+      target.scrollIntoView({block: 'start'});
+      if (focusHeading) {
+        if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+        target.focus({preventScroll: true});
+      }
+    }
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) {
+      try { history.pushState(null, '', link.hash); }
+      catch { location.hash = link.hash; }
+    }
+    show(link.hash, !link.classList.contains('book-tab'));
+  });
+  document.querySelector('.book-tabs').addEventListener('keydown', event => {
+    const index = tabs.indexOf(event.target);
+    if (index < 0) return;
+    const destinations = {
+      ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      ArrowRight: (index + 1) % tabs.length,
+      Home: 0, End: tabs.length - 1
+    };
+    if (!(event.key in destinations)) return;
+    event.preventDefault();
+    const tab = tabs[destinations[event.key]];
+    tab.focus();
+    tab.click();
+  });
+  window.addEventListener('hashchange', () => show(location.hash));
+  show(location.hash);
+})();
+</script>
+</body>
+</html>
