@@ -410,15 +410,36 @@
 :where(#unit-reference) [id]{ scroll-margin-top: 65px; }}
 @media print{:where(#unit-reference) .rules-link{ display: none; }}
 * { box-sizing: border-box; }
-html { color-scheme: dark; }
-body { margin: 0; background: #151e22; color: #f2efe1; font-family: "Segoe UI", Arial, sans-serif; }
-.book-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 8px clamp(12px, 3vw, 40px); background: #1c292c; border-bottom: 1px solid #516264; }
+:root {
+  color-scheme: dark;
+  --book-canvas: #151e22; --book-bar: #1c292c; --book-paper: #202c2e;
+  --book-row: #263437; --book-raised: #2b3c3e; --book-header: #304447; --book-border: #516264;
+  --book-text: #e6e9df; --book-heading: #f2efe1; --book-muted: #bbc9c1;
+  --book-link: #99dad5; --book-accent: #ead08d; --book-selected: #ead08d; --book-on-selected: #172326;
+}
+:root:is([data-theme="light"], :has(#theme-light:checked)) {
+  color-scheme: light;
+  --book-canvas: #eae8df; --book-bar: #faf8ef; --book-paper: #fffcf4;
+  --book-row: #f1f0e5; --book-raised: #e8e9dc; --book-header: #dce7dc; --book-border: #95a497;
+  --book-text: #202b28; --book-heading: #203e34; --book-muted: #46594e;
+  --book-link: #125c60; --book-accent: #704913; --book-selected: #31584c; --book-on-selected: #fffdf4;
+}
+body { margin: 0; background: var(--book-canvas); color: var(--book-text); font-family: "Segoe UI", Arial, sans-serif; }
+.book-bar { display: grid; grid-template-columns: 1fr auto 1fr auto; align-items: center; gap: 12px; padding: 8px clamp(12px, 3vw, 40px); background: var(--book-bar); color: var(--book-heading); border-bottom: 1px solid var(--book-border); }
 .book-bar h1 { margin: 0; font: 600 clamp(17px, 2vw, 23px)/1.2 Georgia, serif; }
-.book-tabs { display: flex; padding: 3px; gap: 3px; border: 1px solid #526568; border-radius: 7px; }
-.book-tab, .save-file { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 4px; padding: 5px 15px; color: #e6e9df; font-size: 15px; font-weight: 600; text-decoration: none; }
-.book-tab[aria-selected="true"] { color: #172326; background: #ead08d; }
-.save-file { justify-self: end; color: #99dad5; padding-inline: 8px; text-decoration: underline; text-underline-offset: 3px; }
-.book-bar a:focus-visible { outline: 2px solid #99dad5; outline-offset: 2px; }
+.book-tabs, .theme-switch { display: flex; padding: 3px; gap: 3px; border: 1px solid var(--book-border); border-radius: 7px; }
+.book-tab, .theme-switch span, .save-file { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 4px; padding: 5px 15px; color: var(--book-text); font-size: 15px; font-weight: 600; text-decoration: none; }
+.theme-switch { justify-self: end; margin: 0; min-width: 0; }
+.theme-switch legend { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.theme-switch label { position: relative; }
+.theme-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.theme-switch span { min-width: 44px; padding-inline: 8px; font-size: 14px; }
+.book-tab[aria-selected="true"], .theme-switch input:checked + span { color: var(--book-on-selected); background: var(--book-selected); }
+.save-file { justify-self: end; color: var(--book-link); padding-inline: 8px; text-decoration: underline; text-underline-offset: 3px; }
+.book-bar a:focus-visible, .theme-switch input:focus-visible + span { outline: 2px solid var(--book-link); outline-offset: 2px; }
+@media (forced-colors: active) {
+  .theme-switch input:checked + span, .book-tab[aria-selected="true"] { border-bottom: 3px solid Highlight; }
+}
 .book-panel { min-width: 0; }
 .book-panel[hidden] { display: none; }
 .tabbed body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
@@ -429,12 +450,31 @@ body { margin: 0; background: #151e22; color: #f2efe1; font-family: "Segoe UI", 
 #player-rules .lookups pre { margin: .5em 0; padding: .5em .8em; background: var(--rules-row); white-space: pre-wrap; overflow-wrap: anywhere; }
 #player-rules .lookups pre code { font: inherit; }
 #player-rules .lookups .table-wrap { overflow-x: auto; }
-@media (max-width: 680px) {
-  .book-bar { grid-template-columns: 1fr auto; gap: 4px 8px; padding: 4px 12px 6px; }
-  .book-tabs { grid-row: 2; grid-column: 1 / -1; }
-  .book-tab { flex: 1; }
+@media screen {
+  .book-panel .book-document { color-scheme: inherit; }
+  #player-rules .rules-reader {
+    --rules-page: var(--book-paper); --rules-row: var(--book-row); --rules-header: var(--book-header);
+    --rules-border: var(--book-border); --rules-heading: var(--book-heading); --rules-muted: var(--book-muted);
+    --rules-link: var(--book-link); --rules-accent: var(--book-accent);
+    background: var(--book-canvas); color: var(--book-text);
+  }
+  #unit-reference .book-body {
+    --paper: var(--book-paper); --raised: var(--book-raised); --line: var(--book-border); --ink: var(--book-heading);
+    --muted: var(--book-muted); --gold: var(--book-accent); --link: var(--book-link);
+    background: var(--book-canvas); color: var(--book-text);
+  }
+  #unit-reference :is(.document-bar, .topbar, .side-home) { background: var(--book-header); color: var(--book-heading); }
+  #unit-reference .document-bar h1 { color: var(--book-heading); }
+  #unit-reference tr:nth-child(even) td { background: var(--book-row); }
+  #unit-reference .trait-block { border-color: var(--book-accent); }
+}
+@media (max-width: 720px) {
+  .book-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding: 4px 12px 6px; }
+  .book-tabs { grid-row: 2; grid-column: 1; }
+  .book-tab { flex: 1; padding-inline: 5px; white-space: nowrap; font-size: 14px; }
+  .theme-switch { grid-row: 2; grid-column: 2; }
   .save-file { grid-row: 1; grid-column: 2; }
-  .book-tab, .save-file { min-height: 40px; }
+  .book-tab, .theme-switch span, .save-file { min-height: 40px; }
 }
 @supports selector(body:has(:target)) {
   @media screen {
@@ -444,7 +484,7 @@ body { margin: 0; background: #151e22; color: #f2efe1; font-family: "Segoe UI", 
   html:not(.tabbed):not(:has(#unit-reference:target, #unit-reference :target)) #unit-reference,
   html:not(.tabbed):has(#unit-reference:target, #unit-reference :target) #player-rules { display: none; }
   html:not(.tabbed):not(:has(#unit-reference:target, #unit-reference :target)) #rules-tab,
-  html:not(.tabbed):has(#unit-reference:target, #unit-reference :target) #units-tab { color: #172326; background: #ead08d; }
+  html:not(.tabbed):has(#unit-reference:target, #unit-reference :target) #units-tab { color: var(--book-on-selected); background: var(--book-selected); }
 }
 @media print {
   .book-bar { display: none; }
@@ -460,6 +500,11 @@ body { margin: 0; background: #151e22; color: #f2efe1; font-family: "Segoe UI", 
     <a class="book-tab" id="rules-tab" href="#player-rules">Player rules</a>
     <a class="book-tab" id="units-tab" href="#unit-reference">Unit cards</a>
   </nav>
+  <fieldset class="theme-switch">
+    <legend>Color theme</legend>
+    <label><input id="theme-light" type="radio" name="book-theme" value="light"><span>Light</span></label>
+    <label><input id="theme-dark" type="radio" name="book-theme" value="dark" checked><span>Dark</span></label>
+  </fieldset>
   <a class="save-file" href="" download="MassCombat_PlayerRulesAndUnits_RUL_01.htm">Save .htm</a>
 </header>
 <section class="book-panel" id="player-rules" aria-labelledby="rules-tab" tabindex="0">
@@ -908,6 +953,26 @@ The army loses 1 Army Morale from Round Pressure this round, not 0.
     address.hash = '';
     save.href = address.href;
   }
+
+  const themeSwitch = document.querySelector('.theme-switch');
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const themeKey = 'vanaheim.mass-combat.theme';
+  let chosenTheme;
+  try { chosenTheme = localStorage.getItem(themeKey); } catch {}
+  function applyTheme() {
+    const theme = chosenTheme === 'light' || chosenTheme === 'dark'
+      ? chosenTheme : (systemTheme.matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = theme;
+    document.getElementById('theme-' + theme).checked = true;
+  }
+  themeSwitch.addEventListener('change', event => {
+    chosenTheme = event.target.value;
+    applyTheme();
+    try { localStorage.setItem(themeKey, chosenTheme); } catch {}
+  });
+  systemTheme.addEventListener?.('change', applyTheme);
+  applyTheme();
+
   const tabs = Array.from(document.querySelectorAll('.book-tab'));
   const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
   document.querySelector('.book-tabs').setAttribute('role', 'tablist');
