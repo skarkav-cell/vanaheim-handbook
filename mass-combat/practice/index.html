@@ -573,6 +573,24 @@ button.tile.moving{opacity:.42;cursor:grabbing}
 .prTeam{border-top:4px solid var(--team)}
 .prTeam.chosen{background:var(--well)}
 .prTeam select{display:block;width:100%;margin-top:.25em}
+.prCohesion[data-state=Full]{--tint:#d4efd9;--tone:#145532;--stripe:#24804b}
+.prCohesion[data-state=Overextended]{--tint:#ffea97;--tone:#5b3e00;--stripe:#bb8000}
+.prCohesion[data-state=Collapse]{--tint:#ffd6d2;--tone:#831e21;--stripe:#be3034}
+[data-theme=dark] .prCohesion[data-state=Full]{--tint:#173d2b;--tone:#a6f1bc;--stripe:#64d991}
+[data-theme=dark] .prCohesion[data-state=Overextended]{--tint:#493b0f;--tone:#ffe175;--stripe:#f8cc3e}
+[data-theme=dark] .prCohesion[data-state=Collapse]{--tint:#502427;--tone:#ffbcb9;--stripe:#ff8078}
+#practice .prCohesion .mcTerm[data-mc-help=cohesion]{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:.6em;
+  width:100%;text-align:right;padding:.4em .72em;line-height:1.35;
+  background:var(--tint);color:var(--tone);border:1px solid var(--stripe);border-left-width:5px;border-radius:4px
+}
+.prCohesion .mcTerm>[aria-hidden]{grid-row:span 2;display:grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;font:bold 1.1em/1 "Segoe UI",sans-serif;background:var(--tone);color:var(--tint)}
+.prCohesion .mcTerm>b{grid-row:span 2;text-align:left;font-size:1.19em}
+.prCohesion .mcTerm>span b{font-size:1.12em}
+.prCohesion .mcTerm>span:last-child{font-weight:600}
+.prCohesion .prLine{margin-top:.32em}
+#practice .prCohesion [data-mc-help=capacity]{color:var(--wine);font-weight:600}
+#practice .prCohesion .mcTerm[data-mc-help=cohesion]:hover{box-shadow:0 0 0 1px var(--stripe)}
 .prPick{padding:.34em 0;border-bottom:1px solid var(--border)}
 .prPick .plain{flex:1}
 .prPool input{width:44%}
@@ -671,6 +689,13 @@ button.tile.moving{opacity:.42;cursor:grabbing}
 #mcControls .mcExplanation{margin-top:1em;max-width:47em}
 .mcKicker{font:700 .8em/1.35 "Segoe UI",sans-serif;letter-spacing:.065em;text-transform:uppercase;color:var(--label)}
 .mcExplanation p{margin:.35em 0 0;font-size:1.06em;line-height:1.5}
+.mcCapacityField{flex-wrap:wrap;margin-bottom:.7em}
+.mcCapacityField input{margin-left:auto}
+.mcCapacity{width:100%;margin-top:.85em;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mcCapacity :is(th,td){padding:.23em .6em;border-bottom:1px solid var(--border);text-align:left}
+.mcCapacity th{background:var(--well);color:var(--label)}
+.mcCapacity tr:nth-child(even){background:var(--bg)}
+.mcCapacity td:last-child{font-weight:650}
 .mcSource{margin-top:1em;padding:.9em 1em;border-left:3px solid var(--rule);background:var(--bg)}
 .mcSource blockquote{margin:.42em 0 0;font:1.09em/1.5 Georgia,serif;color:var(--ink)}
 .mcSource .mcLink{display:block;color:var(--wine);border:0;background:transparent;padding:.1em 0;text-align:left;text-decoration:underline;text-underline-offset:3px;margin-top:.7em}
@@ -3322,8 +3347,10 @@ function musterPractice({root,model,plan,html:h,dialog},roster,engine) {
     const chosen=new Set(sides.flatMap(t=>editing[t].field.concat(editing[t].held)));
     const remaining=pool.filter(r=>!chosen.has(r.id));
     const col=t=>{
-      const a=editing[t],field=a.field.map(row);
+      const a=editing[t];
       const stats=model.report({...plan(),mode:'split',profiles:plan().profiles.map((p,i)=>i===a.officer?{capacity:a.capacity,ca:a.ca}:p)},a.officer,a.field.map(key=>({id:key,officer:null})));
+      const balance=stats.remaining<0?-stats.remaining+' over capacity':stats.remaining===0?'At capacity':stats.remaining+' left';
+      const symbol={Full:'✓',Overextended:'!',Collapse:'×'}[stats.state];
       const opts=roster.officers.map((o,i)=>`<option value="${i}" ${a.officer===i?'selected':''}>${o.name}</option>`).join('');
       const select=(key,val,n)=>`<select aria-label="${sideName(t)} ${key==='ca'?'base CA':'Skirmish dice'}" data-team="${t}" data-setting="${key}">${Array.from({length:n},(_,i)=>`<option value="${i+1}" ${val===i+1?'selected':''}>${i+1}${key==='dice'?'d6':''}</option>`).join('')}</select>`;
       const slot=(k,title,max)=>`<div class="prLine"><h3>${title} · ${a[k].length}/${max} ${Guide.q(k==='held'?'reserves':'teams')}</h3></div>${a[k].map(key=>`<div class="prPick">${btn('card',h(row(key).card)+'<small>'+h(row(key).name)+'</small>',key,'plain')}<b>${row(key).n}</b>${btn('remove','×',key,'','', 'Remove '+row(key).name)}</div>`).join('')||'<p class="prHint">No squads here.</p>'}`;
@@ -3331,8 +3358,11 @@ function musterPractice({root,model,plan,html:h,dialog},roster,engine) {
         <div class="prLine">${btn('side',active===t?'Picking for '+sideName(t):'Pick for '+sideName(t),t,active===t?'primary':'')}${btn('clear','Clear',t)}</div>
         <div class="prLine"><label>Commander<select data-team="${t}" data-setting="officer">${opts}</select></label>
         <label>Base CA${select('ca',a.ca,3)}</label><label>Skirmish${select('dice',a.dice,10)}</label>${Guide.q('training')}</div>
-        <p>${Guide.word('cohesion',stats.cost+'/'+stats.capacity+' Cohesion · <b>'+stats.state+'</b>')}</p>
-        <p>${stats.people} people · ${stat(stats.morale,'Morale')} · ${stat(stats.ca,'CA')} · ${stat(stats.openings,'free')}</p>
+        <div class="prCohesion" data-state="${stats.state}">
+          ${Guide.word('cohesion',`<span aria-hidden="true">${symbol}</span><b>${stats.state}</b><span>Cohesion <b>${stats.cost} / ${stats.capacity}</b></span><span>${balance}</span>`)}
+          <div class="prLine"><span>${h(roster.officers[a.officer].name)} ${a.capacity} + staff ${stats.capacity-a.capacity} = <b>${stats.capacity}</b></span>${Guide.word('capacity','Charisma table')}</div>
+        </div>
+        <p>${stats.people} people · ${stat(stats.morale,'Morale')} · ${stat(stats.ca,'CA')} · ${stat(stats.openings,'free orders')}</p>
         ${slot('field','On the field',6)}${slot('held','Reserves',3)}
       </section>`;
     };
@@ -3382,7 +3412,7 @@ function musterPractice({root,model,plan,html:h,dialog},roster,engine) {
     }
     render();
   }
-  const statTopics={CA:'ca',free:'openings',Morale:'morale',broken:'broken',Strength:'strength',Break:'break',Armor:'armor',Move:'advance',Melee:'melee',Fire:'fire',Range:'range',Charge:'charge',Brace:'brace',Backliner:'back',Cover:'cover','Morale if lost':'loss'};
+  const statTopics={CA:'ca',free:'openings','free orders':'openings',Morale:'morale',broken:'broken',Strength:'strength',Break:'break',Armor:'armor',Move:'advance',Melee:'melee',Fire:'fire',Range:'range',Charge:'charge',Brace:'brace',Backliner:'back',Cover:'cover','Morale if lost':'loss'};
   const stat=(n,label)=>Guide.word(statTopics[label]||'cohesion',`<b>${n}</b> ${label}`);
   function summary(t,cue){
     const a=s.armies[t],now=B.capacity(s,t),acting=cue.side===t;
@@ -4039,9 +4069,9 @@ function musterTopics(){
   add('officer','Attach an officer','Choose who accompanies this squad. A secondary officer gives that squad a personal CA. A primary commander filling a captain’s post counts once.',sources,'Lieutenant.',['leader','injury']);
   add('leader','Leader squads','A deployed captain occupies one field place. Count a separate staff’s bonuses in full. If the primary commander fills the post, use the higher value for each stat.',sources,'Leader squad.',['command','captain']);
   add('command','Commander settings','Enter the commander’s own Cohesion and base Command Actions before adding staff. A range means the sheet is incomplete. Practice uses its own editable defaults.',sources,'Commander.',['capacity','ca','leader']);
-  add('capacity','Personal Cohesion','Find the commander’s Charisma in the table. Enter the personal value in Command details. Deployed staff are counted separately.','lookup-personal-commander-cohesion','Personal commander cohesion',['cohesion']);
+  add('capacity','Cohesion capacity by Charisma','Find the commander’s effective Charisma below. Apply any personal command modifiers, then add the Cohesion from separate leader squads on the field.','lookup-personal-commander-cohesion','Personal commander cohesion',['cohesion','leader']);
   add('ca','Command Actions (CA)','The CA number is what the side can still spend this round. Keep some for reactions. Unused CA expire at the end of the round.',sources,'Commander.',['openings','cohesion','price']);
-  add('cohesion','Cohesion','Read cost / capacity. A cost within capacity gives Full Cohesion. Overextended caps spending at 3 CA. Collapse caps it at 1 CA. Both lose doctrine benefits. Check again at the next refresh.','cohesion','Add a squad',['openings','capacity']);
+  add('cohesion','Cohesion','Read squad cost / command capacity. Capacity comes from the commander’s Charisma and deployed leaders. Full allows all generated CA and doctrine benefits. Overextended limits spending to 3 CA. Collapse limits it to 1 CA. Both lose doctrine benefits.','cohesion','Add a squad',['capacity','openings']);
   add('openings','Free orders','At Full Cohesion, each Taslamaran side has two free squad orders per round. Practice uses them first on eligible orders. A paid reaction or reserve call still spends CA.','command-doctrine','Taslamar ·',['price','call','independent']);
   add('price','Orders, payment and reactions','Free uses one Taslamaran opening. A price of 0 CA leaves openings intact. A numbered CA price spends that many command actions. Check the card for extra costs.',cost,'A normal order',['openings','special','ca']);
   add('special','Special actions and reactions','A card can spend an order, a special action or both. Pay for a reaction when its event happens. If the cost is unavailable the reaction cannot be used.',cost,'Card actions.',['ca','preserve','estel']);
@@ -4184,6 +4214,12 @@ function musterGuide(roster,topics){
     sections.push({title:t.title,key,page:'controls',words:clean(t.title+' '+t.tip)});
   }
   const cardsById=new Map(roster.rows.map(r=>[r.id,formations.get(r.card)]));
+  // Keep the lookup next to the rule and take its numbers from the book itself.
+  const capacityLink=button('How Charisma sets Cohesion capacity →',()=>visit({key:'capacity'}),'mcCardTerm');
+  contents.get(topics.cohesion.section).head.after(capacityLink);
+  const capacityTable=contents.get(topics.capacity.section).head.parentElement.querySelector('table').cloneNode(true);
+  capacityTable.className='mcCapacity';
+  for(const row of capacityTable.rows)row.deleteCell(2); // The full reference keeps the Notes column.
 
   const topicKey=key=>Object.hasOwn(topics,key)?key:'ui';
   function q(key,label=''){
@@ -4213,6 +4249,7 @@ function musterGuide(roster,topics){
     const t=topics[topicKey(key)],entry=contents.get(t.section);
     const node=element('section','','mcExplanation');
     node.append(element('div',entry?'At the controls':'How it works','mcKicker'),element('p',t.tip));
+    if(key==='capacity')node.append(capacityTable.cloneNode(true));
     if(entry){
       const group=element('div','','mcSource');
       group.append(element('div',(entry.page==='main'?'Formation card':'Player Handbook')+' · '+entry.title,'mcKicker'));
@@ -4626,7 +4663,7 @@ const Guide=musterGuide(ROSTER,musterTopics());
         <div class="row"><label>Level<select id="level"><option value="">Choose</option>${opts}</select></label>
           <label>Complexity<select id="complexity"><option value="">Choose</option>${opts}</select></label></div>
         <p id="trained" role="status">Use the lower number, with a minimum of 1 CA and a maximum of 3.</p></details>
-      <label>Personal Cohesion from Charisma<input id="cap" type="number" min="0" max="100" step="1" required value="${p.profile.capacity}"></label>
+      <div class="row mcCapacityField"><label for="cap">Personal Cohesion from Charisma</label>${Guide.q('capacity')}<input id="cap" type="number" min="0" max="100" step="1" required value="${p.profile.capacity}"></div>
       <h3>Command preview ${Guide.q('command')}</h3>
       <ul><li id="basePreview"></li>${post}${fromStaff}${local}</ul>
       <p id="planPreview" aria-live="polite"></p>`,
